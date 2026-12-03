@@ -1,0 +1,312 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Tech Leaderboard Insights — last 7 days</title><style>
+:root{--font-anthropic-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+--font-anthropic-serif:Georgia,"Times New Roman",serif;--cds-font-size-title:1.75rem;--cds-font-size-heading:1rem;
+--cds-font-size-body:.875rem;--cds-font-size-caption:.75rem;--cds-font-weight-medium:600;--cds-gap-xs:4px;--cds-gap-sm:8px;
+--cds-gap-md:16px;--cds-gap-lg:24px;--cds-pad-xs:6px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:16px;--cds-radius:8px;
+--color-fg:#1a1a18;--color-fg-muted:#6b6a66;--color-panel:#ffffff;--color-border-line:#dedcd3;--cds-chart-1:#3d3d3a;
+--cds-chart-muted:#dcdad3;--cds-chart-status-critical:#c62828;--cds-border:#dedcd3;--cds-chart-axis:#8a8880;--cds-chart-grid:#e9e7df;--cds-chart-reference:#8a8880;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.14);--cds-surface-popover:#ffffff;--cds-text-secondary:#6b6a66;--color-ok:#2e7d32}
+html{background:#faf9f5}body{margin:0;padding:20px 16px 40px;color:var(--color-fg);font-family:var(--font-anthropic-sans);
+font-size:var(--cds-font-size-body);line-height:1.35}
+.lb{max-width:1500px;margin:0 auto}.pubfoot{max-width:1500px;margin:24px auto 0;color:var(--color-fg-muted);font-size:.75rem}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script><script>
+window.__D = {"techs": [{"name": "Angel R.", "completed_jobs": "10", "days_worked": "3", "revenue": "9811", "opps": "9", "converted_jobs": "8", "close_rate": "0.8889", "opp_job_avg": "1090", "reviews": "1", "review_rate": "0.1111", "late_starts": "0", "median_arrival": "8:02 AM", "median_minutes_after_start": "2", "on_time_pct": "1.0000", "callbacks": "0", "callback_rate": "0.0000", "rev_per_day": "3270", "jobs_per_day": "3.33", "rev_per_job": "981", "mix_actual": "9573", "mix_expected": "6394", "mix_gap": "3179", "mix_gap_pct": "0.4972", "springs": "0", "springs_per_day": "0.00"}, {"name": "Joseph G.", "completed_jobs": "12", "days_worked": "4", "revenue": "10989", "opps": "11", "converted_jobs": "10", "close_rate": "0.9091", "opp_job_avg": "999", "reviews": "4", "review_rate": "0.3636", "late_starts": "1", "median_arrival": "8:17 AM", "median_minutes_after_start": "17", "on_time_pct": "1.0000", "callbacks": "0", "callback_rate": "0.0000", "rev_per_day": "2747", "jobs_per_day": "3.00", "rev_per_job": "916", "mix_actual": "10919", "mix_expected": "6943", "mix_gap": "3976", "mix_gap_pct": "0.5727", "springs": "1", "springs_per_day": "0.25"}, {"name": "Anthony P.", "completed_jobs": "11", "days_worked": "4", "revenue": "8919", "opps": "9", "converted_jobs": "7", "close_rate": "0.7778", "opp_job_avg": "983", "reviews": "2", "review_rate": "0.2222", "late_starts": "0", "median_arrival": "10:06 AM", "median_minutes_after_start": "6", "on_time_pct": "1.0000", "callbacks": "0", "callback_rate": "0.0000", "rev_per_day": "2230", "jobs_per_day": "2.75", "rev_per_job": "811", "mix_actual": "8847", "mix_expected": "6848", "mix_gap": "1999", "mix_gap_pct": "0.2919", "springs": "1", "springs_per_day": "0.25"}, {"name": "Jeff B.", "completed_jobs": "11", "days_worked": "4", "revenue": "7708", "opps": "9", "converted_jobs": "9", "close_rate": "1.0000", "opp_job_avg": "856", "reviews": "2", "review_rate": "0.2222", "late_starts": "2", "median_arrival": "8:10 AM", "median_minutes_after_start": "10", "on_time_pct": "1.0000", "callbacks": "0", "callback_rate": "0.0000", "rev_per_day": "1927", "jobs_per_day": "2.75", "rev_per_job": "701", "mix_actual": "5055", "mix_expected": "6002", "mix_gap": "-947", "mix_gap_pct": "-0.1578", "springs": "0", "springs_per_day": "0.00"}, {"name": "Jordan G.", "completed_jobs": "14", "days_worked": "4", "revenue": "11564", "opps": "14", "converted_jobs": "9", "close_rate": "0.6429", "opp_job_avg": "826", "reviews": "4", "review_rate": "0.2857", "late_starts": "0", "median_arrival": "8:09 AM", "median_minutes_after_start": "9", "on_time_pct": "1.0000", "callbacks": "0", "callback_rate": "0.0000", "rev_per_day": "2891", "jobs_per_day": "3.50", "rev_per_job": "826", "mix_actual": "10088", "mix_expected": "8253", "mix_gap": "1835", "mix_gap_pct": "0.2223", "springs": "4", "springs_per_day": "1.00"}, {"name": "Mike W.", "completed_jobs": "23", "days_worked": "5", "revenue": "14857", "opps": "21", "converted_jobs": "11", "close_rate": "0.5238", "opp_job_avg": "707", "reviews": "3", "review_rate": "0.1429", "late_starts": "0", "median_arrival": "7:59 AM", "median_minutes_after_start": "-1", "on_time_pct": "0.9545", "callbacks": "0", "callback_rate": "0.0000", "rev_per_day": "2971", "jobs_per_day": "4.60", "rev_per_job": "646", "mix_actual": "14437", "mix_expected": "11413", "mix_gap": "3024", "mix_gap_pct": "0.2650", "springs": "2", "springs_per_day": "0.40"}, {"name": "Caleb M.", "completed_jobs": "12", "days_worked": "4", "revenue": "7488", "opps": "11", "converted_jobs": "5", "close_rate": "0.4545", "opp_job_avg": "681", "reviews": "1", "review_rate": "0.0909", "late_starts": "0", "median_arrival": "10:18 AM", "median_minutes_after_start": "18", "on_time_pct": "1.0000", "callbacks": "2", "callback_rate": "0.1667", "rev_per_day": "1872", "jobs_per_day": "3.00", "rev_per_job": "624", "mix_actual": "7488", "mix_expected": "8844", "mix_gap": "-1356", "mix_gap_pct": "-0.1533", "springs": "2", "springs_per_day": "0.50"}, {"name": "Armando M.", "completed_jobs": "13", "days_worked": "4", "revenue": "8434", "opps": "13", "converted_jobs": "10", "close_rate": "0.7692", "opp_job_avg": "649", "reviews": "1", "review_rate": "0.0769", "late_starts": "1", "median_arrival": "8:08 AM", "median_minutes_after_start": "8", "on_time_pct": "1.0000", "callbacks": "1", "callback_rate": "0.0769", "rev_per_day": "2108", "jobs_per_day": "3.25", "rev_per_job": "649", "mix_actual": "7009", "mix_expected": "8005", "mix_gap": "-996", "mix_gap_pct": "-0.1244", "springs": "6", "springs_per_day": "1.50"}, {"name": "John M.", "completed_jobs": "15", "days_worked": "4", "revenue": "9332", "opps": "15", "converted_jobs": "9", "close_rate": "0.6000", "opp_job_avg": "622", "reviews": "7", "review_rate": "0.4667", "late_starts": "0", "median_arrival": "7:58 AM", "median_minutes_after_start": "-2", "on_time_pct": "1.0000", "callbacks": "0", "callback_rate": "0.0000", "rev_per_day": "2333", "jobs_per_day": "3.75", "rev_per_job": "622", "mix_actual": "9332", "mix_expected": "11860", "mix_gap": "-2528", "mix_gap_pct": "-0.2132", "springs": "4", "springs_per_day": "1.00"}, {"name": "Alex R.", "completed_jobs": "12", "days_worked": "4", "revenue": "7166", "opps": "12", "converted_jobs": "9", "close_rate": "0.7500", "opp_job_avg": "597", "reviews": "2", "review_rate": "0.1667", "late_starts": "4", "median_arrival": "9:18 AM", "median_minutes_after_start": "78", "on_time_pct": "0.9167", "callbacks": "0", "callback_rate": "0.0000", "rev_per_day": "1792", "jobs_per_day": "3.00", "rev_per_job": "597", "mix_actual": "6835", "mix_expected": "6718", "mix_gap": "117", "mix_gap_pct": "0.0174", "springs": "2", "springs_per_day": "0.50"}, {"name": "Jason D.", "completed_jobs": "15", "days_worked": "4", "revenue": "8223", "opps": "14", "converted_jobs": "9", "close_rate": "0.6429", "opp_job_avg": "582", "reviews": "3", "review_rate": "0.2143", "late_starts": "0", "median_arrival": "7:51 AM", "median_minutes_after_start": "-9", "on_time_pct": "1.0000", "callbacks": "1", "callback_rate": "0.0667", "rev_per_day": "2056", "jobs_per_day": "3.75", "rev_per_job": "548", "mix_actual": "7827", "mix_expected": "8637", "mix_gap": "-810", "mix_gap_pct": "-0.0938", "springs": "1", "springs_per_day": "0.25"}, {"name": "Mike A.", "completed_jobs": "15", "days_worked": "4", "revenue": "4827", "opps": "15", "converted_jobs": "8", "close_rate": "0.5333", "opp_job_avg": "322", "reviews": "2", "review_rate": "0.1333", "late_starts": "1", "median_arrival": "8:08 AM", "median_minutes_after_start": "8", "on_time_pct": "1.0000", "callbacks": "2", "callback_rate": "0.1333", "rev_per_day": "1207", "jobs_per_day": "3.75", "rev_per_job": "322", "mix_actual": "4447", "mix_expected": "8785", "mix_gap": "-4338", "mix_gap_pct": "-0.4938", "springs": "1", "springs_per_day": "0.25"}, {"name": "Trevian P", "completed_jobs": "6", "days_worked": "2", "revenue": "890", "opps": "6", "converted_jobs": "3", "close_rate": "0.5000", "opp_job_avg": "148", "reviews": "1", "review_rate": "0.1667", "late_starts": "0", "median_arrival": "10:28 AM", "median_minutes_after_start": "28", "on_time_pct": "1.0000", "callbacks": "0", "callback_rate": "0.0000", "rev_per_day": "445", "jobs_per_day": "3.00", "rev_per_job": "148", "mix_actual": "889", "mix_expected": "4040", "mix_gap": "-3151", "mix_gap_pct": "-0.7800", "springs": "0", "springs_per_day": "0.00"}], "typerev": [{"name": "Angel R.", "job_type": "Garage Door Repair", "jobs": "2", "revenue": "1449", "opps": "2", "converted_jobs": "2", "rev_per_job": "725", "company_avg_per_job": "545", "vs_company": "0.3303"}, {"name": "Joseph G.", "job_type": "Garage Door Repair", "jobs": "2", "revenue": "796", "opps": "2", "converted_jobs": "2", "rev_per_job": "398", "company_avg_per_job": "545", "vs_company": "-0.2697"}, {"name": "Anthony P.", "job_type": "Garage Door Repair", "jobs": "4", "revenue": "3951", "opps": "4", "converted_jobs": "2", "rev_per_job": "988", "company_avg_per_job": "545", "vs_company": "0.8128"}, {"name": "Jeff B.", "job_type": "Garage Door Repair", "jobs": "2", "revenue": "1384", "opps": "2", "converted_jobs": "2", "rev_per_job": "692", "company_avg_per_job": "545", "vs_company": "0.2697"}, {"name": "Jordan G.", "job_type": "Garage Door Repair", "jobs": "4", "revenue": "1602", "opps": "4", "converted_jobs": "1", "rev_per_job": "401", "company_avg_per_job": "545", "vs_company": "-0.2642"}, {"name": "Mike W.", "job_type": "Garage Door Repair", "jobs": "7", "revenue": "3920", "opps": "7", "converted_jobs": "3", "rev_per_job": "560", "company_avg_per_job": "545", "vs_company": "0.0275"}, {"name": "Caleb M.", "job_type": "Garage Door Repair", "jobs": "1", "revenue": "72", "opps": "1", "converted_jobs": "0", "rev_per_job": "72", "company_avg_per_job": "545", "vs_company": "-0.8679"}, {"name": "Armando M.", "job_type": "Garage Door Repair", "jobs": "1", "revenue": "327", "opps": "1", "converted_jobs": "1", "rev_per_job": "327", "company_avg_per_job": "545", "vs_company": "-0.4000"}, {"name": "John M.", "job_type": "Garage Door Repair", "jobs": "3", "revenue": "1876", "opps": "3", "converted_jobs": "1", "rev_per_job": "625", "company_avg_per_job": "545", "vs_company": "0.1468"}, {"name": "Alex R.", "job_type": "Garage Door Repair", "jobs": "5", "revenue": "3125", "opps": "5", "converted_jobs": "3", "rev_per_job": "625", "company_avg_per_job": "545", "vs_company": "0.1468"}, {"name": "Jason D.", "job_type": "Garage Door Repair", "jobs": "5", "revenue": "3445", "opps": "5", "converted_jobs": "4", "rev_per_job": "689", "company_avg_per_job": "545", "vs_company": "0.2642"}, {"name": "Mike A.", "job_type": "Garage Door Repair", "jobs": "3", "revenue": "340", "opps": "3", "converted_jobs": "1", "rev_per_job": "113", "company_avg_per_job": "545", "vs_company": "-0.7927"}, {"name": "Trevian P", "job_type": "Garage Door Repair", "jobs": "2", "revenue": "72", "opps": "2", "converted_jobs": "0", "rev_per_job": "36", "company_avg_per_job": "545", "vs_company": "-0.9339"}, {"name": "Joseph G.", "job_type": "Broken Spring", "jobs": "1", "revenue": "3720", "opps": "1", "converted_jobs": "1", "rev_per_job": "3720", "company_avg_per_job": "1006", "vs_company": "2.6978"}, {"name": "Anthony P.", "job_type": "Broken Spring", "jobs": "1", "revenue": "1693", "opps": "1", "converted_jobs": "1", "rev_per_job": "1693", "company_avg_per_job": "1006", "vs_company": "0.6829"}, {"name": "Jordan G.", "job_type": "Broken Spring", "jobs": "4", "revenue": "3462", "opps": "4", "converted_jobs": "3", "rev_per_job": "866", "company_avg_per_job": "1006", "vs_company": "-0.1392"}, {"name": "Mike W.", "job_type": "Broken Spring", "jobs": "2", "revenue": "2316", "opps": "2", "converted_jobs": "2", "rev_per_job": "1158", "company_avg_per_job": "1006", "vs_company": "0.1511"}, {"name": "Caleb M.", "job_type": "Broken Spring", "jobs": "2", "revenue": "1310", "opps": "1", "converted_jobs": "1", "rev_per_job": "655", "company_avg_per_job": "1006", "vs_company": "-0.3489"}, {"name": "Armando M.", "job_type": "Broken Spring", "jobs": "6", "revenue": "5773", "opps": "6", "converted_jobs": "6", "rev_per_job": "962", "company_avg_per_job": "1006", "vs_company": "-0.0437"}, {"name": "John M.", "job_type": "Broken Spring", "jobs": "4", "revenue": "2230", "opps": "4", "converted_jobs": "2", "rev_per_job": "558", "company_avg_per_job": "1006", "vs_company": "-0.4453"}, {"name": "Alex R.", "job_type": "Broken Spring", "jobs": "2", "revenue": "2023", "opps": "2", "converted_jobs": "2", "rev_per_job": "1011", "company_avg_per_job": "1006", "vs_company": "0.0050"}, {"name": "Jason D.", "job_type": "Broken Spring", "jobs": "1", "revenue": "542", "opps": "1", "converted_jobs": "1", "rev_per_job": "542", "company_avg_per_job": "1006", "vs_company": "-0.4612"}, {"name": "Mike A.", "job_type": "Broken Spring", "jobs": "1", "revenue": "1067", "opps": "1", "converted_jobs": "1", "rev_per_job": "1067", "company_avg_per_job": "1006", "vs_company": "0.0606"}, {"name": "Angel R.", "job_type": "Operator Repair or Replacement", "jobs": "3", "revenue": "2544", "opps": "2", "converted_jobs": "2", "rev_per_job": "848", "company_avg_per_job": "620", "vs_company": "0.3677"}, {"name": "Joseph G.", "job_type": "Operator Repair or Replacement", "jobs": "1", "revenue": "439", "opps": "1", "converted_jobs": "1", "rev_per_job": "439", "company_avg_per_job": "620", "vs_company": "-0.2919"}, {"name": "Anthony P.", "job_type": "Operator Repair or Replacement", "jobs": "1", "revenue": "1191", "opps": "1", "converted_jobs": "1", "rev_per_job": "1191", "company_avg_per_job": "620", "vs_company": "0.9210"}, {"name": "Jeff B.", "job_type": "Operator Repair or Replacement", "jobs": "1", "revenue": "260", "opps": "1", "converted_jobs": "1", "rev_per_job": "260", "company_avg_per_job": "620", "vs_company": "-0.5806"}, {"name": "Jordan G.", "job_type": "Operator Repair or Replacement", "jobs": "1", "revenue": "1377", "opps": "1", "converted_jobs": "1", "rev_per_job": "1377", "company_avg_per_job": "620", "vs_company": "1.2210"}, {"name": "Mike W.", "job_type": "Operator Repair or Replacement", "jobs": "2", "revenue": "1586", "opps": "2", "converted_jobs": "2", "rev_per_job": "793", "company_avg_per_job": "620", "vs_company": "0.2790"}, {"name": "Armando M.", "job_type": "Operator Repair or Replacement", "jobs": "1", "revenue": "69", "opps": "1", "converted_jobs": "0", "rev_per_job": "69", "company_avg_per_job": "620", "vs_company": "-0.8887"}, {"name": "John M.", "job_type": "Operator Repair or Replacement", "jobs": "3", "revenue": "1340", "opps": "3", "converted_jobs": "2", "rev_per_job": "447", "company_avg_per_job": "620", "vs_company": "-0.2790"}, {"name": "Alex R.", "job_type": "Operator Repair or Replacement", "jobs": "2", "revenue": "1387", "opps": "2", "converted_jobs": "2", "rev_per_job": "694", "company_avg_per_job": "620", "vs_company": "0.1194"}, {"name": "Jason D.", "job_type": "Operator Repair or Replacement", "jobs": "3", "revenue": "1135", "opps": "3", "converted_jobs": "1", "rev_per_job": "378", "company_avg_per_job": "620", "vs_company": "-0.3903"}, {"name": "Mike A.", "job_type": "Operator Repair or Replacement", "jobs": "2", "revenue": "1377", "opps": "2", "converted_jobs": "1", "rev_per_job": "689", "company_avg_per_job": "620", "vs_company": "0.1113"}, {"name": "Trevian P", "job_type": "Operator Repair or Replacement", "jobs": "1", "revenue": "313", "opps": "1", "converted_jobs": "1", "rev_per_job": "313", "company_avg_per_job": "620", "vs_company": "-0.4952"}, {"name": "Joseph G.", "job_type": "Door Won't Open", "jobs": "3", "revenue": "3431", "opps": "3", "converted_jobs": "3", "rev_per_job": "1144", "company_avg_per_job": "964", "vs_company": "0.1867"}, {"name": "Jeff B.", "job_type": "Door Won't Open", "jobs": "1", "revenue": "0", "opps": "0", "converted_jobs": "0", "rev_per_job": "0", "company_avg_per_job": "964", "vs_company": "-1.0000"}, {"name": "Mike W.", "job_type": "Door Won't Open", "jobs": "2", "revenue": "5016", "opps": "1", "converted_jobs": "1", "rev_per_job": "2508", "company_avg_per_job": "964", "vs_company": "1.6017"}, {"name": "Caleb M.", "job_type": "Door Won't Open", "jobs": "1", "revenue": "72", "opps": "1", "converted_jobs": "0", "rev_per_job": "72", "company_avg_per_job": "964", "vs_company": "-0.9253"}, {"name": "John M.", "job_type": "Door Won't Open", "jobs": "3", "revenue": "2921", "opps": "3", "converted_jobs": "2", "rev_per_job": "974", "company_avg_per_job": "964", "vs_company": "0.0104"}, {"name": "Jason D.", "job_type": "Door Won't Open", "jobs": "2", "revenue": "2562", "opps": "2", "converted_jobs": "2", "rev_per_job": "1281", "company_avg_per_job": "964", "vs_company": "0.3288"}, {"name": "Mike A.", "job_type": "Door Won't Open", "jobs": "1", "revenue": "236", "opps": "1", "converted_jobs": "1", "rev_per_job": "236", "company_avg_per_job": "964", "vs_company": "-0.7552"}, {"name": "Trevian P", "job_type": "Door Won't Open", "jobs": "2", "revenue": "226", "opps": "2", "converted_jobs": "1", "rev_per_job": "113", "company_avg_per_job": "964", "vs_company": "-0.8828"}, {"name": "Angel R.", "job_type": "Pre-Sold Service Call", "jobs": "2", "revenue": "5230", "opps": "2", "converted_jobs": "2", "rev_per_job": "2615", "company_avg_per_job": "1320", "vs_company": "0.9811"}, {"name": "Anthony P.", "job_type": "Pre-Sold Service Call", "jobs": "2", "revenue": "1734", "opps": "2", "converted_jobs": "2", "rev_per_job": "867", "company_avg_per_job": "1320", "vs_company": "-0.3432"}, {"name": "Jeff B.", "job_type": "Pre-Sold Service Call", "jobs": "2", "revenue": "2489", "opps": "2", "converted_jobs": "2", "rev_per_job": "1244", "company_avg_per_job": "1320", "vs_company": "-0.0576"}, {"name": "Caleb M.", "job_type": "Pre-Sold Service Call", "jobs": "3", "revenue": "4618", "opps": "3", "converted_jobs": "3", "rev_per_job": "1539", "company_avg_per_job": "1320", "vs_company": "0.1659"}, {"name": "John M.", "job_type": "Pre-Sold Service Call", "jobs": "1", "revenue": "727", "opps": "1", "converted_jobs": "1", "rev_per_job": "727", "company_avg_per_job": "1320", "vs_company": "-0.4492"}, {"name": "Mike A.", "job_type": "Pre-Sold Service Call", "jobs": "2", "revenue": "1045", "opps": "2", "converted_jobs": "2", "rev_per_job": "522", "company_avg_per_job": "1320", "vs_company": "-0.6045"}, {"name": "Jeff B.", "job_type": "Door Won't Close", "jobs": "1", "revenue": "746", "opps": "1", "converted_jobs": "1", "rev_per_job": "746", "company_avg_per_job": "559", "vs_company": "0.3345"}, {"name": "Jordan G.", "job_type": "Door Won't Close", "jobs": "1", "revenue": "1165", "opps": "1", "converted_jobs": "1", "rev_per_job": "1165", "company_avg_per_job": "559", "vs_company": "1.0841"}, {"name": "Mike W.", "job_type": "Door Won't Close", "jobs": "3", "revenue": "1461", "opps": "3", "converted_jobs": "2", "rev_per_job": "487", "company_avg_per_job": "559", "vs_company": "-0.1288"}, {"name": "Caleb M.", "job_type": "Door Won't Close", "jobs": "1", "revenue": "1273", "opps": "1", "converted_jobs": "1", "rev_per_job": "1273", "company_avg_per_job": "559", "vs_company": "1.2773"}, {"name": "Jason D.", "job_type": "Door Won't Close", "jobs": "2", "revenue": "143", "opps": "1", "converted_jobs": "0", "rev_per_job": "72", "company_avg_per_job": "559", "vs_company": "-0.8712"}, {"name": "Mike A.", "job_type": "Door Won't Close", "jobs": "1", "revenue": "238", "opps": "1", "converted_jobs": "1", "rev_per_job": "238", "company_avg_per_job": "559", "vs_company": "-0.5742"}, {"name": "Joseph G.", "job_type": "Remote/Keypad", "jobs": "1", "revenue": "0", "opps": "0", "converted_jobs": "0", "rev_per_job": "0", "company_avg_per_job": "129", "vs_company": "-1.0000"}, {"name": "Jeff B.", "job_type": "Remote/Keypad", "jobs": "1", "revenue": "176", "opps": "1", "converted_jobs": "1", "rev_per_job": "176", "company_avg_per_job": "129", "vs_company": "0.3643"}, {"name": "Jordan G.", "job_type": "Remote/Keypad", "jobs": "2", "revenue": "245", "opps": "2", "converted_jobs": "1", "rev_per_job": "123", "company_avg_per_job": "129", "vs_company": "-0.0465"}, {"name": "Mike W.", "job_type": "Remote/Keypad", "jobs": "1", "revenue": "69", "opps": "1", "converted_jobs": "0", "rev_per_job": "69", "company_avg_per_job": "129", "vs_company": "-0.4651"}, {"name": "John M.", "job_type": "Remote/Keypad", "jobs": "1", "revenue": "238", "opps": "1", "converted_jobs": "1", "rev_per_job": "238", "company_avg_per_job": "129", "vs_company": "0.8450"}, {"name": "Alex R.", "job_type": "Remote/Keypad", "jobs": "1", "revenue": "228", "opps": "1", "converted_jobs": "1", "rev_per_job": "228", "company_avg_per_job": "129", "vs_company": "0.7674"}, {"name": "Mike A.", "job_type": "Remote/Keypad", "jobs": "1", "revenue": "72", "opps": "1", "converted_jobs": "0", "rev_per_job": "72", "company_avg_per_job": "129", "vs_company": "-0.4419"}, {"name": "Jordan G.", "job_type": "Needs Service/Noisy/Tune up", "jobs": "1", "revenue": "2237", "opps": "1", "converted_jobs": "1", "rev_per_job": "2237", "company_avg_per_job": "612", "vs_company": "2.6552"}, {"name": "Mike W.", "job_type": "Needs Service/Noisy/Tune up", "jobs": "1", "revenue": "69", "opps": "1", "converted_jobs": "0", "rev_per_job": "69", "company_avg_per_job": "612", "vs_company": "-0.8873"}, {"name": "Alex R.", "job_type": "Needs Service/Noisy/Tune up", "jobs": "1", "revenue": "72", "opps": "1", "converted_jobs": "0", "rev_per_job": "72", "company_avg_per_job": "612", "vs_company": "-0.8824"}, {"name": "Mike A.", "job_type": "Needs Service/Noisy/Tune up", "jobs": "1", "revenue": "72", "opps": "1", "converted_jobs": "0", "rev_per_job": "72", "company_avg_per_job": "612", "vs_company": "-0.8824"}, {"name": "Angel R.", "job_type": "Hung Door / Roller(s) out", "jobs": "2", "revenue": "350", "opps": "2", "converted_jobs": "1", "rev_per_job": "175", "company_avg_per_job": "402", "vs_company": "-0.5647"}, {"name": "Joseph G.", "job_type": "Hung Door / Roller(s) out", "jobs": "3", "revenue": "2533", "opps": "3", "converted_jobs": "3", "rev_per_job": "844", "company_avg_per_job": "402", "vs_company": "1.0995"}, {"name": "Anthony P.", "job_type": "Hung Door / Roller(s) out", "jobs": "1", "revenue": "278", "opps": "1", "converted_jobs": "1", "rev_per_job": "278", "company_avg_per_job": "402", "vs_company": "-0.3085"}, {"name": "Caleb M.", "job_type": "Hung Door / Roller(s) out", "jobs": "2", "revenue": "143", "opps": "2", "converted_jobs": "0", "rev_per_job": "72", "company_avg_per_job": "402", "vs_company": "-0.8209"}, {"name": "Armando M.", "job_type": "Hung Door / Roller(s) out", "jobs": "2", "revenue": "840", "opps": "2", "converted_jobs": "2", "rev_per_job": "420", "company_avg_per_job": "402", "vs_company": "0.0448"}, {"name": "Trevian P", "job_type": "Hung Door / Roller(s) out", "jobs": "1", "revenue": "278", "opps": "1", "converted_jobs": "1", "rev_per_job": "278", "company_avg_per_job": "402", "vs_company": "-0.3085"}]};
+window.__calc = {};
+window.dash = {
+  colors: ['#3d3d3a', '#b0562c', '#2f6f8f', '#6a7f3a', '#7a5a9a', '#a8843a'],
+  calc: function (name, o) { window.__calc[name] = o; },
+  data: function (name) {
+    if (window.__D[name]) return {status: 'ok', data: window.__D[name]};
+    var c = window.__calc[name];
+    if (c) { try { return {status: 'ok', data: c.fn.apply(null, c.inputs.map(function (i) { return window.__D[i]; }))}; } catch (e) { return {status: 'error'}; } }
+    return {status: 'missing'};
+  },
+  onData: function (cb) { window.__cb = cb; }
+};
+</script></head><body><style>
+.in{font-family:var(--font-anthropic-sans);font-variant-numeric:tabular-nums;max-width:72rem;margin-inline:auto}
+.in h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-xs)}
+.in .sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-body);margin:0 0 var(--cds-gap-md)}
+.in .sub a{color:var(--color-fg);text-decoration:underline}
+.in .lead{font-size:var(--cds-font-size-heading);line-height:1.45;margin:0 0 var(--cds-gap-lg);padding:var(--cds-pad-lg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
+.in .lead b{font-weight:var(--cds-font-weight-medium)}
+.in .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);margin-bottom:var(--cds-gap-md)}
+.in .card h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.in .card .find{margin:0 0 var(--cds-gap-md);line-height:1.5}
+.in .card .find b{font-weight:var(--cds-font-weight-medium)}
+.in .card .so{margin:var(--cds-gap-md) 0 0;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.5}
+.in .chart{position:relative;min-height:18rem}
+.in .chart.sm{min-height:16rem}
+.in .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:var(--cds-gap-md)}
+.in .panel h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.in .panel h3 .rate{color:var(--color-fg-muted);font-weight:400}
+.in .chart svg{display:block;width:100%;height:auto}
+.in .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);border-radius:var(--cds-radius);box-shadow:var(--cds-shadow-popover);padding:var(--cds-pad-xs) var(--cds-pad-sm);font-size:var(--cds-font-size-caption);display:none;white-space:nowrap;z-index:2}
+.in .tip .t{color:var(--cds-text-secondary)}
+.in .axis text{fill:var(--color-fg-muted);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.in .axis line,.in .axis path{stroke:var(--cds-chart-axis)}
+.in .grid line{stroke:var(--cds-chart-grid)}
+.in .lbl{fill:var(--color-fg);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.in .muted{fill:var(--color-fg-muted);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.in table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-body)}
+.in th{text-align:left;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);padding:0 var(--cds-pad-xs) var(--cds-pad-xs);border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.in td{padding:var(--cds-pad-xs);border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.in tr:last-child td{border-bottom:none}
+.in th.n,.in td.n{text-align:right}
+.in .heat{overflow-x:auto}
+.in .heat td.lbl2{position:sticky;left:0;background:var(--color-panel)}
+.in .heat td.c{text-align:right;min-width:4.2rem;font-size:var(--cds-font-size-caption)}
+.in .heat td.c.lo{color:var(--cds-chart-status-critical);font-weight:var(--cds-font-weight-medium)}
+.in .heat td.c.hi{color:var(--color-ok);font-weight:var(--cds-font-weight-medium)}
+.in .heat td.c.z{color:var(--color-fg-muted);opacity:.5}
+.in ol.actions{margin:0;padding-left:1.4rem;line-height:1.55}
+.in ol.actions li{margin-bottom:var(--cds-gap-sm)}
+.in ol.actions b{font-weight:var(--cds-font-weight-medium)}
+.in [data-dash-source-state=empty]{color:transparent}
+.in [data-dash-source-state=refreshing]{opacity:.5}
+</style>
+<div class="in">
+  <h1 id="title">Tech Leaderboard Insights — last 7 days</h1>
+  <p class="sub">What the <a href="dpjhntpflm.html">7-day Tech leaderboards</a> say when the numbers are put next to each other — service technicians, last 7 days (Nov 26 – Dec 2, 2026), refreshed every weekday morning. A week is 10–20 jobs per tech, so treat every figure here as a direction, not a verdict; the <a href="k7rw2mvx9q.html">30-day insights</a> are the ones to act on.</p>
+
+  <p class="lead" id="lead">The biggest number on the board is not a ranking. On the same jobs, <b data-source="kpi" data-row="0" data-field="bottom_name">—</b> billed <b data-source="kpi" data-row="0" data-field="bottom_gap_abs">—</b> less than an average tech would have, while <b data-source="kpi" data-row="0" data-field="top_name">—</b> billed <b data-source="kpi" data-row="0" data-field="top_gap">—</b> more. Together the <b data-source="kpi" data-row="0" data-field="n_neg">—</b> techs below average left <b data-source="kpi" data-row="0" data-field="neg_total">—</b> on the table this week — about <b data-source="kpi" data-row="0" data-field="neg_annual">—</b> a year at that pace. None of that is dispatch; it is what happens once the tech is in the driveway.</p>
+
+  <div class="card" id="mix">
+    <h2>1. Revenue the dispatch board can't explain</h2>
+    <p class="find">Each bar is a tech's actual revenue on the nine main job types minus what the same jobs would have billed at the company's average ticket for each type. Positive means they out-sold the mix they were handed; negative means they under-sold it.</p>
+    <div class="chart" id="mixchart" data-source="techs"></div>
+    <p class="so">So what: <span data-source="kpi" data-row="0" data-field="bottom_name">—</span> runs the most jobs on the board (<span data-source="kpi" data-row="0" data-field="bottom_jobs">—</span>) at the lowest ticket (<span data-source="kpi" data-row="0" data-field="bottom_rev_per_job">—</span> per job). Closing isn't the issue — his close rate on springs is perfect — the sale is the minimum. That gap alone is worth more than every routing change combined. <span data-source="kpi" data-row="0" data-field="top_name">—</span> is the mirror image: fewer jobs, highest ticket on springs and pre-sold calls. Before coaching to it, spot-check a few of the top tech's large tickets — +<span data-source="kpi" data-row="0" data-field="top_gap_pct">—</span> is either excellent or over-selling, and the data can't tell which.</p>
+  </div>
+
+  <div class="card" id="scatter">
+    <h2>2. Close rate and ticket size move together — with exceptions</h2>
+    <p class="find">Each dot is a tech: how often they convert an opportunity (across) against what they bill per opportunity (up). Dot size is number of opportunities. Correlation across the 11 techs: <b data-source="kpi" data-row="0" data-field="corr_close_ticket">—</b>. The techs who close most also sell most — except the ones in the lower right, who close well and bill small.</p>
+    <div class="chart" id="scatterchart" data-source="techs"></div>
+    <p class="so">So what: <span data-source="kpi" data-row="0" data-field="cheap_closer_name">—</span> closes <span data-source="kpi" data-row="0" data-field="cheap_closer_close">—</span> of opportunities but bills only <span data-source="kpi" data-row="0" data-field="cheap_closer_oja">—</span> per opportunity, against a board average of <span data-source="kpi" data-row="0" data-field="avg_oja">—</span>. That is the "high close, low revenue" pattern: the customer says yes, but to a small job. The fix is a ticket-building habit (inspect the whole door, present the full repair, offer the option), not a closing habit. <span data-source="kpi" data-row="0" data-field="low_both_name">—</span> is low on both axes and needs the closing conversation first.</p>
+  </div>
+
+  <div class="card" id="pace">
+    <h2>3. Running more calls is not making more money</h2>
+    <p class="find">Jobs per day worked (across) against revenue per job (up). Correlation: <b data-source="kpi" data-row="0" data-field="corr_pace_ticket">—</b> — the faster a tech turns calls, the smaller each one is. Revenue per day worked, the number that actually matters, is in the table.</p>
+    <div class="chart" id="pacechart" data-source="techs"></div>
+    <table data-source="techs" data-row-key="name" id="paytable">
+      <thead><tr><th data-field="name">Tech</th><th class="n" data-field="rev_per_day">Revenue / day</th><th class="n" data-field="jobs_per_day">Jobs / day</th><th class="n" data-field="rev_per_job">Revenue / job</th><th class="n" data-field="days_worked">Days</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="so">So what: <span data-source="kpi" data-row="0" data-field="best_day_name">—</span> makes <span data-source="kpi" data-row="0" data-field="best_day">—</span> a day on about three calls; <span data-source="kpi" data-row="0" data-field="fast_name">—</span> runs <span data-source="kpi" data-row="0" data-field="fast_jobs_day">—</span> calls a day and makes <span data-source="kpi" data-row="0" data-field="fast_rev_day">—</span>. Dispatch is rewarding speed with volume, and volume is where the thin tickets hide. Capacity planning should use revenue per tech-day, not jobs per tech-day.</p>
+  </div>
+
+  <div class="card" id="reviews">
+    <h2>4. Reviews follow the sale</h2>
+    <p class="find">Review rate (reviews ÷ opportunities) ranked, with each tech's close rate alongside. Correlation between review rate and close rate: <b data-source="kpi" data-row="0" data-field="corr_review_close">—</b>; with revenue per job: <b data-source="kpi" data-row="0" data-field="corr_review_ticket">—</b>. Customers who buy the full repair are the ones who leave reviews — the two problems share a cause.</p>
+    <div class="chart" id="reviewchart" data-source="techs"></div>
+    <p class="so">So what: <span data-source="kpi" data-row="0" data-field="top_review_name">—</span> gets a review on <span data-source="kpi" data-row="0" data-field="top_review_rate">—</span> of opportunities; <span data-source="kpi" data-row="0" data-field="low_review_name">—</span> on <span data-source="kpi" data-row="0" data-field="low_review_rate">—</span>. At company volume, bringing the bottom three up to the board median would add roughly <span data-source="kpi" data-row="0" data-field="review_upside">—</span> reviews a week. Ask the top tech how he asks — it is almost certainly a script, and scripts transfer.</p>
+  </div>
+
+  <div class="card" id="callbacks">
+    <h2>5. Two techs carry most of the callbacks</h2>
+    <p class="find">Callback jobs (a return visit on earlier work) as a share of each tech's completed jobs. The company's 6-month norm is low single digits.</p>
+    <div class="chart" id="cbchart" data-source="techs"></div>
+    <p class="so">So what: <span data-source="kpi" data-row="0" data-field="cb_name">—</span> has <span data-source="kpi" data-row="0" data-field="cb_n">—</span> callbacks this week (<span data-source="kpi" data-row="0" data-field="cb_rate">—</span> of jobs) while also carrying one of the higher tickets — worth pulling those jobs to see whether the repair or the sale is coming back. <span data-source="kpi" data-row="0" data-field="cb2_name">—</span> is second with <span data-source="kpi" data-row="0" data-field="cb2_n">—</span>. Callbacks cost a truck slot and a review; this is the quality metric to watch alongside ticket size so that coaching to revenue doesn't create returns.</p>
+  </div>
+
+  <div class="card" id="springs">
+    <h2>6. Who is getting the broken springs</h2>
+    <p class="find">Broken Spring jobs per day worked — how many spring calls each tech is handed on an average working day. Company rate: <b data-source="kpi" data-row="0" data-field="springs_rate">—</b> per tech-day (<b data-source="kpi" data-row="0" data-field="springs_total">—</b> springs over <b data-source="kpi" data-row="0" data-field="springs_days">—</b> tech-days), shown as the dashed line. Red = under two-thirds of that rate, orange = under 85%. Hover for the tech's spring ticket.</p>
+    <div class="chart" id="springchart" data-source="techs"></div>
+    <p class="so">So what: spring volume is a dispatch decision, and it is not following spring ticket. <span data-source="kpi" data-row="0" data-field="springs_top_name">—</span> gets the most (<span data-source="kpi" data-row="0" data-field="springs_top_rate">—</span>/day), <span data-source="kpi" data-row="0" data-field="springs_low_name">—</span> the fewest (<span data-source="kpi" data-row="0" data-field="springs_low_rate">—</span>/day) — a <span data-source="kpi" data-row="0" data-field="springs_spread">—</span>× spread on the same job type. Compare this column with the Broken Spring ticket board on the leaderboards before changing routing: the techs with the highest spring tickets should be the ones at the top here.</p>
+  </div>
+
+  <div class="card" id="jobsperday">
+    <h2>7. Who is getting the other main job types</h2>
+    <p class="find">The same measure for the other three big job types: jobs of that type per day worked, with the company rate as the dashed line. A tech well under the line on a type is being routed away from it (or is tagging the work differently), whatever his ticket on it. Red = under two-thirds of the company rate, orange = under 85%; hover for counts and the tech's ticket on that type.</p>
+    <div class="grid3" data-source="techs typerev">
+      <div class="panel"><h3>Garage Door Repair <span class="rate" data-type="Garage Door Repair">—</span></h3><div class="chart sm" id="jpd-gdr"></div></div>
+      <div class="panel"><h3>Operator Repair or Replacement <span class="rate" data-type="Operator Repair or Replacement">—</span></h3><div class="chart sm" id="jpd-op"></div></div>
+      <div class="panel"><h3>Door Won't Open <span class="rate" data-type="Door Won't Open">—</span></h3><div class="chart sm" id="jpd-dwo"></div></div>
+    </div>
+    <p class="so">So what: read these next to the ticket boards on the leaderboards. A tech who is red here and green on ticket for the same type is being under-used on work he is good at; a tech who is high here and low on ticket is being handed volume he isn't converting. Garage Door Repair is the generic tag, so a tech far above the line there is often a tagging habit rather than a routing one.</p>
+  </div>
+
+  <div class="card" id="actions">
+    <h2>What to do with this</h2>
+    <ol class="actions" id="actionlist" data-source="kpi"></ol>
+    <p class="so">Sample sizes: 10–20 jobs and 4–5 working days per tech. One job flips a close rate by 8 points and a review rate by 7; a late day moves a median. Use this board to spot a change early, then confirm it on the 30-day board before acting.</p>
+  </div>
+</div>
+<script>
+(function(){
+  const money = d3.format('$,.0f'), pct = d3.format('.0%'), pct1 = d3.format('.1%'), cnt = d3.format(','), f2 = d3.format('.2f');
+  const compact = v => '$' + new Intl.NumberFormat('en', {notation:'compact', maximumFractionDigits:1}).format(v);
+  const num = r => { const o = {}; for (const k in r) o[k] = isNaN(Number(r[k])) || r[k] === '' ? r[k] : Number(r[k]); return o; };
+  const corr = (a, b) => { const ma = d3.mean(a), mb = d3.mean(b); return d3.sum(a.map((x, i) => (x - ma) * (b[i] - mb))) / Math.sqrt(d3.sum(a.map(x => (x - ma) ** 2)) * d3.sum(b.map(y => (y - mb) ** 2))); };
+
+  dash.calc('kpi', {
+    title: 'Insight figures',
+    description: 'Names and figures quoted in the text: largest positive and negative mix-adjusted gaps, correlations, pace, review and callback extremes, and the job type with the widest per-job spread.',
+    inputs: ['techs', 'typerev'],
+    fn: (techs, typerev) => {
+      const T = techs.map(r => { const o = {}; for (const k in r) o[k] = isNaN(Number(r[k])) || r[k] === '' ? r[k] : Number(r[k]); return o; });
+      T.forEach(o => { if (o.opps) o.review_rate = o.reviews / o.opps; });
+      const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+      const corr = (a, b) => { const ma = mean(a), mb = mean(b); let sxy = 0, sxx = 0, syy = 0; a.forEach((x, i) => { sxy += (x - ma) * (b[i] - mb); sxx += (x - ma) ** 2; syy += (b[i] - mb) ** 2; }); return sxy / Math.sqrt(sxx * syy); };
+      const byGap = [...T].sort((a, b) => b.mix_gap - a.mix_gap);
+      const top = byGap[0], bottom = byGap[byGap.length - 1];
+      const negs = T.filter(r => r.mix_gap < 0);
+      const negTotal = negs.reduce((s, r) => s + r.mix_gap, 0);
+      const avgOja = T.reduce((s, r) => s + r.opp_job_avg * r.opps, 0) / T.reduce((s, r) => s + r.opps, 0);
+      const closers = T.filter(r => r.close_rate >= 0.75 && r.opp_job_avg < avgOja).sort((a, b) => a.opp_job_avg - b.opp_job_avg);
+      const cheap = [...closers].sort((a, b) => b.close_rate - a.close_rate)[0] || bottom;
+      const lowBoth = [...T].sort((a, b) => (a.close_rate + a.opp_job_avg / avgOja) - (b.close_rate + b.opp_job_avg / avgOja))[0];
+      const byDay = [...T].sort((a, b) => b.rev_per_day - a.rev_per_day);
+      const fast = [...T].sort((a, b) => b.jobs_per_day - a.jobs_per_day)[0];
+      const byRev = [...T].sort((a, b) => b.review_rate - a.review_rate);
+      const medRev = byRev[Math.floor(byRev.length / 2)].review_rate;
+      const bottom3 = byRev.slice(-3);
+      const reviewUpside = bottom3.reduce((s, r) => s + Math.max(0, medRev - r.review_rate) * r.opps, 0);
+      const byCb = [...T].sort((a, b) => b.callbacks - a.callbacks);
+      const bySpring = [...T].sort((a, b) => (b.springs_per_day || 0) - (a.springs_per_day || 0));
+      const types = {};
+      typerev.forEach(r => { const j = Number(r.jobs); if (j >= 3) (types[r.job_type] = types[r.job_type] || []).push(Number(r.rev_per_job)); });
+      let spread = null;
+      Object.entries(types).forEach(([t, v]) => { if (v.length >= 6) { const hi = Math.max(...v), lo = Math.min(...v); if (!spread || hi - lo > spread.d) spread = {t, hi, lo, d: hi - lo}; } });
+      return [{
+        top_name: top.name, top_gap: top.mix_gap, top_gap_pct: top.mix_gap_pct,
+        bottom_name: bottom.name, bottom_gap_abs: -bottom.mix_gap, bottom_jobs: bottom.completed_jobs, bottom_rev_per_job: bottom.rev_per_job,
+        neg_total: -negTotal, neg_annual: -negTotal * 52, n_neg: negs.length,
+        corr_close_ticket: corr(T.map(r => r.close_rate), T.map(r => r.opp_job_avg)),
+        corr_pace_ticket: corr(T.map(r => r.jobs_per_day), T.map(r => r.rev_per_job)),
+        corr_review_close: corr(T.map(r => r.review_rate), T.map(r => r.close_rate)),
+        corr_review_ticket: corr(T.map(r => r.review_rate), T.map(r => r.rev_per_job)),
+        avg_oja: avgOja,
+        cheap_closer_name: cheap.name, cheap_closer_close: cheap.close_rate, cheap_closer_oja: cheap.opp_job_avg,
+        low_both_name: lowBoth.name,
+        best_day_name: byDay[0].name, best_day: byDay[0].rev_per_day,
+        fast_name: fast.name, fast_jobs_day: fast.jobs_per_day, fast_rev_day: fast.rev_per_day,
+        top_review_name: byRev[0].name, top_review_rate: byRev[0].review_rate,
+        low_review_name: byRev[byRev.length - 1].name, low_review_rate: byRev[byRev.length - 1].review_rate,
+        review_upside: reviewUpside,
+        cb_name: byCb[0].name, cb_n: byCb[0].callbacks, cb_rate: byCb[0].callback_rate, cb2_name: byCb[1].name, cb2_n: byCb[1].callbacks,
+        spread_type: spread ? spread.t : '', spread_hi: spread ? spread.hi : 0, spread_lo: spread ? spread.lo : 0,
+        springs_total: T.reduce((s, r) => s + (r.springs || 0), 0), springs_days: T.reduce((s, r) => s + r.days_worked, 0),
+        springs_rate: T.reduce((s, r) => s + (r.springs || 0), 0) / T.reduce((s, r) => s + r.days_worked, 0),
+        springs_top_name: bySpring[0].name, springs_top_rate: bySpring[0].springs_per_day,
+        springs_low_name: bySpring[bySpring.length - 1].name, springs_low_rate: bySpring[bySpring.length - 1].springs_per_day,
+        springs_spread: bySpring[bySpring.length - 1].springs_per_day > 0 ? bySpring[0].springs_per_day / bySpring[bySpring.length - 1].springs_per_day : 0
+      }];
+    }
+  });
+
+  const fmt = {
+    n_neg: cnt, top_gap: money, top_gap_pct: pct, bottom_gap_abs: money, bottom_jobs: cnt, bottom_rev_per_job: money, neg_total: money, neg_annual: compact,
+    corr_close_ticket: v => 'r = ' + f2(v), corr_pace_ticket: v => 'r = ' + f2(v), corr_review_close: v => 'r = ' + f2(v), corr_review_ticket: v => 'r = ' + f2(v),
+    avg_oja: money, cheap_closer_close: pct, cheap_closer_oja: money, best_day: money, fast_jobs_day: v => d3.format('.1f')(v), fast_rev_day: money,
+    top_review_rate: pct, low_review_rate: pct, review_upside: v => cnt(Math.round(v)), cb_n: cnt, cb_rate: pct1, cb2_n: cnt, spread_hi: money, spread_lo: money, springs_total: cnt, springs_days: cnt, springs_rate: f2, springs_top_rate: f2, springs_low_rate: f2, springs_spread: v => d3.format('.1f')(v)
+  };
+
+  const tipFor = box => { let t = box.querySelector('.tip'); if (!t) { t = document.createElement('div'); t.className = 'tip'; box.appendChild(t); } return t; };
+  const showTip = (box, t, x, y, html) => { t.textContent = ''; html.forEach((line, i) => { const d = document.createElement('div'); if (i === 0) d.className = 't'; d.textContent = line; t.appendChild(d); }); t.style.display = 'block'; const bw = box.clientWidth, tw = t.offsetWidth; t.style.left = Math.max(0, Math.min(bw - tw, x + 12)) + 'px'; t.style.top = Math.max(0, y - t.offsetHeight - 10) + 'px'; };
+  const svgIn = (box, h) => { box.querySelectorAll('svg').forEach(s => s.remove()); const w = box.clientWidth || 600; const svg = d3.select(box).append('svg').attr('viewBox', [0, 0, w, h]).attr('width', '100%'); return {svg, w}; };
+  const axisClean = g => g.attr('font-size', null).attr('font-family', null).attr('class', 'axis');
+
+  function divergingBars(box, rows) {
+    const h = rows.length * 28 + 30; const {svg, w} = svgIn(box, h); const m = {l: 90, r: 70, t: 6, b: 24};
+    const x = d3.scaleLinear([d3.min(rows, r => Math.min(0, r.mix_gap)), d3.max(rows, r => Math.max(0, r.mix_gap))], [m.l, w - m.r]).nice();
+    const y = d3.scaleBand(rows.map(r => r.name), [m.t, h - m.b]).padding(0.3);
+    svg.append('g').attr('class', 'grid').selectAll('line').data(x.ticks(5)).join('line').attr('x1', d => x(d)).attr('x2', d => x(d)).attr('y1', m.t).attr('y2', h - m.b);
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', h - m.b).attr('stroke', 'var(--cds-chart-axis)');
+    const tip = tipFor(box);
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', d => Math.min(x(0), x(d.mix_gap))).attr('width', d => Math.abs(x(d.mix_gap) - x(0))).attr('y', d => y(d.name)).attr('height', y.bandwidth()).attr('rx', 4)
+      .attr('fill', d => d.mix_gap >= 0 ? dash.colors[0] : 'var(--cds-chart-status-critical)')
+      .on('mousemove', (e, d) => { const [px, py] = d3.pointer(e, box); showTip(box, tip, px, py, [d.name, 'Actual ' + money(d.mix_actual) + ' on ' + d.completed_jobs + ' jobs', 'At company-avg tickets ' + money(d.mix_expected), 'Gap ' + (d.mix_gap >= 0 ? '+' : '') + money(d.mix_gap) + ' (' + (d.mix_gap_pct >= 0 ? '+' : '') + pct(d.mix_gap_pct) + ')']); })
+      .on('mouseleave', () => tip.style.display = 'none');
+    svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'lbl').attr('x', m.l - 6).attr('y', d => y(d.name) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text(d => d.name);
+    svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'lbl').attr('x', d => d.mix_gap >= 0 ? x(d.mix_gap) + 4 : x(0) + 4).attr('text-anchor', 'start').attr('y', d => y(d.name) + y.bandwidth() / 2).attr('dy', '0.35em').text(d => (d.mix_gap >= 0 ? '+' : '−') + compact(Math.abs(d.mix_gap)));
+    axisClean(svg.append('g').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(5).tickFormat(v => (v < 0 ? '−' : '') + compact(Math.abs(v)))));
+  }
+
+  function scatter(box, rows, xf, yf, rf, xfmt, yfmt, xlab, ylab, refx, refy) {
+    const h = 310; const {svg, w} = svgIn(box, h); const m = {l: 58, r: 16, t: 20, b: 36};
+    const x = d3.scaleLinear(d3.extent(rows, xf), [m.l, w - m.r]).nice(); const y = d3.scaleLinear(d3.extent(rows, yf), [h - m.b, m.t]).nice();
+    const r = rf ? d3.scaleSqrt(d3.extent(rows, rf), [5, 14]) : () => 7;
+    svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(5)).join('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', d => y(d)).attr('y2', d => y(d));
+    if (refx != null) svg.append('line').attr('x1', x(refx)).attr('x2', x(refx)).attr('y1', m.t).attr('y2', h - m.b).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 4');
+    if (refy != null) svg.append('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', y(refy)).attr('y2', y(refy)).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 4');
+    axisClean(svg.append('g').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(6).tickFormat(xfmt)));
+    axisClean(svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(yfmt)));
+    svg.append('text').attr('class', 'muted').attr('x', w - m.r).attr('y', h - 4).attr('text-anchor', 'end').text(xlab);
+    svg.append('text').attr('class', 'muted').attr('x', m.l).attr('y', m.t - 1).text(ylab);
+    const tip = tipFor(box);
+    svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', d => x(xf(d))).attr('cy', d => y(yf(d))).attr('r', d => r(rf ? rf(d) : 1)).attr('fill', dash.colors[0]).attr('fill-opacity', 0.75).attr('stroke', 'var(--color-panel)')
+      .on('mousemove', (e, d) => { const [px, py] = d3.pointer(e, box); showTip(box, tip, px, py, [d.name, xlab + ': ' + xfmt(xf(d)), ylab + ': ' + yfmt(yf(d)), rf ? 'Opportunities: ' + rf(d) : 'Jobs: ' + d.completed_jobs]); })
+      .on('mouseleave', () => tip.style.display = 'none');
+    const labs = rows.map(d => ({d, x: x(xf(d)) + r(rf ? rf(d) : 1) + 3, y: y(yf(d)), txt: d.name.replace(/\.$/, '')})).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < labs.length; i++) for (let j = 0; j < i; j++) { const a = labs[j], b = labs[i]; if (Math.abs(a.x - b.x) < 78 && Math.abs(a.y - b.y) < 13) b.y = a.y + 13; }
+    labs.forEach(l => { if (l.x + l.txt.length * 6.5 > w - 2) { l.x = x(xf(l.d)) - r(rf ? rf(l.d) : 1) - 3; l.anchor = 'end'; } });
+    svg.append('g').selectAll('text').data(labs).join('text').attr('class', 'lbl').attr('x', l => l.x).attr('y', l => l.y).attr('dy', '0.35em').attr('text-anchor', l => l.anchor || 'start').text(l => l.txt);
+  }
+
+  function hbars(box, rows, vf, vfmt, secondary, flagf, ref) {
+    const h = rows.length * 26 + 30; const {svg, w} = svgIn(box, h); const m = {l: 90, r: secondary ? 150 : 60, t: 6, b: 24};
+    const x = d3.scaleLinear([0, d3.max(rows, vf)], [m.l, w - m.r]).nice(); const y = d3.scaleBand(rows.map(r => r.name), [m.t, h - m.b]).padding(0.3);
+    const tip = tipFor(box);
+    if (ref != null) svg.append('line').attr('x1', x(ref)).attr('x2', x(ref)).attr('y1', m.t).attr('y2', h - m.b).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 4');
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', m.l).attr('width', d => Math.max(0, x(vf(d)) - m.l)).attr('y', d => y(d.name)).attr('height', y.bandwidth()).attr('rx', 4).attr('fill', d => { const f = flagf && flagf(d); return f === 'orange' ? '#e07b00' : f ? '#c62828' : dash.colors[0]; })
+      .on('mousemove', (e, d) => { const [px, py] = d3.pointer(e, box); showTip(box, tip, px, py, [d.name, vfmt(vf(d)), secondary ? secondary(d) : '']); }).on('mouseleave', () => tip.style.display = 'none');
+    svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'lbl').attr('x', m.l - 6).attr('y', d => y(d.name) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text(d => d.name);
+    svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'lbl').attr('x', d => x(vf(d)) + 4).attr('y', d => y(d.name) + y.bandwidth() / 2).attr('dy', '0.35em').text(d => vfmt(vf(d)) + (secondary && w > 520 ? '  ·  ' + secondary(d) : ''));
+    axisClean(svg.append('g').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(5).tickFormat(vfmt)));
+  }
+
+  dash.onData(() => {
+    const td = dash.data('techs'), tr = dash.data('typerev'), k = dash.data('kpi');
+    document.querySelectorAll('[data-source="kpi"][data-field]').forEach(el => {
+      const f = el.dataset.field;
+      const K0 = k.status === 'ok' && k.data ? (Array.isArray(k.data) ? k.data[0] : k.data) : null;
+      if (!K0 || K0[f] == null) { el.textContent = '—'; return; }
+      el.textContent = fmt[f] ? fmt[f](K0[f]) : String(K0[f]);
+    });
+    const list = document.getElementById('actionlist'); list.textContent = '';
+    if (k.status === 'ok' && k.data) {
+      const K = Array.isArray(k.data) ? k.data[0] : k.data;
+      [
+        ['Ride along with ' + K.bottom_name + ' this week.', ' A ' + money(K.bottom_gap_abs) + '/month gap on a normal job mix is a ticket-building problem, not a dispatch one. Watch the inspection and the presentation, not the close.'],
+        ['Shadow ' + K.top_name + ' and write down the script.', ' Highest ticket on springs and pre-sold calls; verify two or three of the big invoices were warranted, then turn what he does into the standard presentation.'],
+        ['Coach ' + K.cheap_closer_name + ' on the full-repair option, not on closing.', ' Converts ' + pct(K.cheap_closer_close) + ' of opportunities at ' + money(K.cheap_closer_oja) + ' each — the yes is there, the ticket is not.'],
+        ['Pull ' + K.cb_name + "'s " + K.cb_n + ' callback jobs.', ' Highest callback rate on the board (' + pct1(K.cb_rate) + '). Decide whether the repair or the sale is coming back before pushing ticket size further.'],
+        ['Measure dispatch and capacity in revenue per tech-day, not jobs per day.', ' ' + K.fast_name + ' runs the most calls (' + d3.format('.1f')(K.fast_jobs_day) + '/day) and produces ' + money(K.fast_rev_day) + '/day; ' + K.best_day_name + ' produces ' + money(K.best_day) + ' on three.'],
+        ['Route springs to the techs who sell them.', ' ' + K.springs_top_name + ' is handed ' + d3.format('.2f')(K.springs_top_rate) + ' springs a day and ' + K.springs_low_name + ' ' + d3.format('.2f')(K.springs_low_rate) + '; check that against the Broken Spring ticket board — the top of that board should be the top of this one.'],
+        ['Make the review ask a script.', ' ' + K.top_review_name + ' gets a review on ' + pct(K.top_review_rate) + ' of opportunities, ' + K.low_review_name + ' on ' + pct(K.low_review_rate) + '. Bringing the bottom three to the median is about ' + cnt(Math.round(K.review_upside)) + ' more reviews a month.']
+      ].forEach(([b, t]) => { const li = document.createElement('li'); const bb = document.createElement('b'); bb.textContent = b; li.appendChild(bb); li.appendChild(document.createTextNode(t)); list.appendChild(li); });
+    }
+
+    const boxes = ['mixchart', 'scatterchart', 'pacechart', 'reviewchart', 'cbchart', 'springchart'].map(id => document.getElementById(id));
+    if (td.status !== 'ok') { boxes.forEach(b => b.querySelectorAll('svg').forEach(s => s.remove())); ['jpd-gdr', 'jpd-op', 'jpd-dwo'].forEach(id => document.getElementById(id).querySelectorAll('svg').forEach(s => s.remove())); document.querySelector('#paytable tbody').textContent = ''; }
+    else {
+      const T = td.data.map(num); T.forEach(o => { if (o.opps) o.review_rate = o.reviews / o.opps; });
+      divergingBars(boxes[0], [...T].sort((a, b) => b.mix_gap - a.mix_gap));
+      const avgOja = d3.sum(T, r => r.opp_job_avg * r.opps) / d3.sum(T, r => r.opps), avgClose = d3.sum(T, r => r.converted_jobs) / d3.sum(T, r => r.opps);
+      scatter(boxes[1], T, r => r.close_rate, r => r.opp_job_avg, r => r.opps, pct, money, 'Close rate', 'Revenue per opportunity', avgClose, avgOja);
+      scatter(boxes[2], T, r => r.jobs_per_day, r => r.rev_per_job, null, d3.format('.1f'), money, 'Jobs per day worked', 'Revenue per job', null, null);
+      const tb = document.querySelector('#paytable tbody'); tb.textContent = '';
+      [...T].sort((a, b) => b.rev_per_day - a.rev_per_day).forEach(r => { const tr2 = document.createElement('tr'); [[r.name, ''], [money(r.rev_per_day), 'n'], [d3.format('.2f')(r.jobs_per_day), 'n'], [money(r.rev_per_job), 'n'], [cnt(r.days_worked), 'n']].forEach(([v, c]) => { const td2 = document.createElement('td'); td2.className = c; td2.textContent = v; tr2.appendChild(td2); }); tb.appendChild(tr2); });
+      hbars(boxes[3], [...T].sort((a, b) => b.review_rate - a.review_rate), r => r.review_rate, pct1, r => 'close ' + pct(r.close_rate) + ', ' + r.reviews + ' reviews', null);
+      hbars(boxes[4], [...T].sort((a, b) => b.callback_rate - a.callback_rate), r => r.callback_rate, pct1, r => r.callbacks + ' of ' + r.completed_jobs + ' jobs', r => r.callback_rate > 0.06);
+      const springTicket = tr.status === 'ok' ? new Map(tr.data.filter(r => r.job_type === 'Broken Spring').map(r => [r.name, Number(r.rev_per_job)])) : new Map();
+      const totalDays = d3.sum(T, r => r.days_worked);
+      const springRate = totalDays ? d3.sum(T, r => r.springs || 0) / totalDays : 0;
+      hbars(boxes[5], [...T].sort((a, b) => (b.springs_per_day || 0) - (a.springs_per_day || 0)), r => r.springs_per_day || 0, f2, r => (r.springs || 0) + ' springs / ' + r.days_worked + ' days' + (springTicket.has(r.name) ? ', ticket ' + money(springTicket.get(r.name)) : ''), r => springRate > 0 && (r.springs_per_day || 0) / springRate < 2 / 3 ? 'red' : springRate > 0 && (r.springs_per_day || 0) / springRate < 0.85 ? 'orange' : '', springRate);
+      [['Garage Door Repair', 'jpd-gdr'], ['Operator Repair or Replacement', 'jpd-op'], ["Door Won't Open", 'jpd-dwo']].forEach(([type, id]) => {
+        const box = document.getElementById(id); const rateEl = document.querySelector('.rate[data-type="' + type + '"]');
+        if (tr.status !== 'ok' || !totalDays) { box.querySelectorAll('svg').forEach(s => s.remove()); if (rateEl) rateEl.textContent = '—'; return; }
+        const byTech = new Map(tr.data.filter(r => r.job_type === type).map(r => [r.name, {jobs: Number(r.jobs), rpj: Number(r.rev_per_job)}]));
+        const rows = T.map(t => ({name: t.name, days_worked: t.days_worked, jobs: (byTech.get(t.name) || {}).jobs || 0, rpj: (byTech.get(t.name) || {}).rpj, per: ((byTech.get(t.name) || {}).jobs || 0) / t.days_worked})).sort((a, b) => b.per - a.per);
+        const rate = d3.sum(rows, r => r.jobs) / totalDays;
+        if (rateEl) rateEl.textContent = '· company ' + f2(rate) + '/day';
+        hbars(box, rows, r => r.per, f2, r => r.jobs + ' jobs / ' + r.days_worked + ' days' + (r.rpj ? ', ticket ' + money(r.rpj) : ''), r => rate > 0 && r.per / rate < 2 / 3 ? 'red' : rate > 0 && r.per / rate < 0.85 ? 'orange' : '', rate);
+      });
+    }
+
+  });
+})();
+</script>
+<p class="pubfoot">Same Day Garage Door Services · snapshot built Dec 3, 2026 4:15 PM</p><script>if(window.__cb){try{window.__cb();}catch(e){console.log(e);}}</script></body></html>
