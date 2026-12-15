@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Armando Install Scorecard</title>
+<meta name="claude:search" content="Install scorecard for one garage door installer at Same Day Garage Door Services. The top shows a garage door with one panel per goal, green when the goal is on target and red when it is not. Tabs for month to date, last 30 days, job compliance, a job checklist form preview, insights and goals. All figures are example data. Also called an installer KPI scorecard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: the hero is a sectional garage door, one panel per goal: green on target, light red watch, brand red off target. The hero wears the website's brand colors (charcoal, red band, cream type); everything below is quiet: cool grey page, white cards, Barlow Condensed figures, Barlow text. Left aligned throughout. */
+:root{--bg:#edf0f5;--panel:#fff;--fg:#111a2e;--muted:#566079;--line:#d7dde8;--brand:#17357a;--hero-bg:#141414;--hero-fg:#faf8f3;--hero-band:#b60003;--door-bg:#262626;--slat:#3a3a3a;--slat-ok:#1d8251;--slat-warn:#f6c4bf;--slat-warn-fg:#141414;--slat-bad:#b60003;--ok:#13774a;--warn:#b25408;--bad:#b42318;--ok-soft:#e2f3ea;--warn-soft:#fdefd9;--bad-soft:#fde6e3;--warn-fill:#b25408;--bad-fill:#b42318;--display:'Barlow Condensed','Arial Narrow',Arial,sans-serif;--body:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b101a;--panel:#141b2a;--fg:#e9edf5;--muted:#9ba7bf;--line:#273247;--brand:#142c66;--hero-bg:#1b1b1b;--door-bg:#2a2a2a;--ok:#55cc96;--warn:#f0a851;--bad:#f27d71;--ok-soft:#11301f;--warn-soft:#3a2a11;--bad-soft:#3b1a17;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b101a;--panel:#141b2a;--fg:#e9edf5;--muted:#9ba7bf;--line:#273247;--brand:#142c66;--hero-bg:#1b1b1b;--door-bg:#2a2a2a;--ok:#55cc96;--warn:#f0a851;--bad:#f27d71;--ok-soft:#11301f;--warn-soft:#3a2a11;--bad-soft:#3b1a17;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.45;font-variant-numeric:tabular-nums}
+.sample{margin:0;padding:8px 16px;background:var(--warn-soft);color:var(--fg);font-size:14px;text-align:center}
+.page{max-width:1160px;margin:0 auto;padding:20px 16px 56px;display:flex;flex-direction:column;gap:22px}
+
+.hero{background:var(--hero-bg);color:var(--hero-fg);border-radius:18px;overflow:hidden}
+.hero-band{margin:0;background:var(--hero-band);color:#fff;font-weight:600;font-size:15px;padding:10px 32px}
+.hero-body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:center;padding:28px 32px 32px}
+.hero-text{min-width:0}
+h1{margin:2px 0 0;font-family:var(--display);font-weight:600;font-size:clamp(56px,9vw,96px);line-height:.95;letter-spacing:-.01em}
+.hero-sub{margin:10px 0 0;font-size:16px;opacity:.85}
+.hero-thesis{margin:22px 0 0;font-family:var(--display);font-weight:500;font-size:34px;line-height:1.1}
+.hero-next{margin:6px 0 0;font-size:16px;opacity:.9;max-width:36ch}
+.door{min-width:0;background:var(--door-bg);border-radius:10px 10px 4px 4px;padding:12px 12px 16px}
+.door-cap{margin:0 2px 10px;font-size:13px;opacity:.75}
+.slats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.slat{display:grid;grid-template-columns:minmax(0,1fr) auto 6.2rem;gap:12px;align-items:center;min-height:46px;padding:8px 14px;border-radius:4px;background:var(--slat);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -2px 0 rgba(0,0,0,.18)}
+.slat-name{font-weight:500;min-width:0}
+.slat-val{font-family:var(--display);font-weight:600;font-size:24px;line-height:1;white-space:nowrap}
+.slat-state{justify-self:end;font-size:14px;font-weight:600;white-space:nowrap}
+.slat.ok{background:var(--slat-ok);color:#fff}
+.slat.warn{background:var(--slat-warn);color:var(--slat-warn-fg);box-shadow:inset 0 -2px 0 rgba(182,0,3,.2)}
+.slat.bad{background:var(--slat-bad);color:#fff}
+.slat.none{opacity:.7}
+
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--line);scrollbar-width:thin}
+.tab{flex:none;font:inherit;font-weight:500;color:var(--muted);background:transparent;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 14px;cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--fg)}
+.tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--brand);font-weight:600}
+.tab:focus-visible,.btn:focus-visible,.input:focus-visible,.check input:focus-visible+.box,.seg-opt input:focus-visible+span{outline:3px solid var(--brand);outline-offset:2px}
+.panel{display:flex;flex-direction:column;gap:18px;min-width:0}
+.panel[hidden]{display:none}
+.take{margin:0;color:var(--muted);max-width:78ch}
+.take b{color:var(--fg);font-weight:600}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+.kpi.warn{border-left:5px solid var(--warn-fill)}
+.kpi.bad{border-left:5px solid var(--bad-fill)}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+h3{margin:0;font-size:16px;font-weight:600}
+.big{margin:2px 0 0;font-family:var(--display);font-weight:600;font-size:52px;line-height:1}
+.big small{font-family:var(--body);font-weight:400;font-size:14px;color:var(--muted)}
+.sub{margin:0;font-size:14px;color:var(--muted)}
+.sub b{color:var(--fg);font-weight:600}
+.target{margin:auto 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.pill{display:inline-block;white-space:nowrap;font-size:13px;font-weight:600;border-radius:999px;padding:1px 10px;border:1px solid var(--line);color:var(--muted)}
+.pill.ok{border-color:var(--ok);color:var(--ok)}
+.pill.warn{background:var(--warn-fill);border-color:var(--warn-fill);color:#fff}
+.pill.bad{background:var(--bad-fill);border-color:var(--bad-fill);color:#fff}
+.meter{position:relative;height:8px;border-radius:999px;background:var(--line);margin-top:6px}
+.meter-fill{position:absolute;left:0;top:0;bottom:0;min-width:4px;border-radius:999px;background:var(--muted)}
+.meter-fill.ok{background:var(--ok)}
+.meter-fill.warn{background:var(--warn-fill)}
+.meter-fill.bad{background:var(--bad-fill)}
+.meter-tick{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--fg)}
+.meter-ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+
+.wrap{overflow-x:auto;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+thead th{color:var(--muted);font-weight:600;white-space:nowrap;vertical-align:bottom}
+tbody th{font-weight:600}
+.n{text-align:right;white-space:nowrap}
+.c{text-align:center;white-space:nowrap}
+.muted,.na{color:var(--muted)}
+.t-ok{color:var(--ok);font-weight:600}
+.t-warn{color:var(--warn);font-weight:600}
+.t-bad{color:var(--bad);font-weight:600}
+.track{display:block;height:8px;min-width:4.5rem;border-radius:999px;background:var(--line);overflow:hidden}
+.bar{display:block;height:100%;border-radius:999px;background:var(--fg)}
+.bar.ok{background:var(--ok)}
+.bar.warn{background:var(--warn-fill)}
+.bar.bad{background:var(--bad-fill)}
+.barcell{width:30%}
+.ratecell{width:11rem}
+.rate{display:grid;grid-template-columns:minmax(0,1fr) 3.2rem;gap:10px;align-items:center}
+.rate b{text-align:right}
+.mk{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;font-weight:700;font-size:13px}
+.mk.yes{background:var(--ok-soft);color:var(--ok)}
+.mk.no{background:var(--bad-fill);color:#fff}
+.goaltable th,.goaltable td{vertical-align:top;padding-top:14px;padding-bottom:14px}
+.goal-name{display:block}
+.goal-what{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.goal-target{white-space:nowrap}
+.goal-now{min-width:11rem}
+.goal-val{font-family:var(--display);font-weight:600;font-size:26px;line-height:1;margin-right:6px}
+
+form{display:flex;flex-direction:column;gap:14px;max-width:46rem}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+#step-job{padding:18px 20px}
+.step-head{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.step-num{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-family:var(--display);font-weight:600;font-size:18px}
+.step-head h3{font-size:18px}
+.step-count{margin-left:auto;font-size:14px;color:var(--muted);white-space:nowrap}
+.step-count.done{color:var(--ok);font-weight:600}
+.step-items{display:flex;flex-direction:column}
+.check{position:relative;display:flex;gap:14px;align-items:center;min-height:52px;padding:10px 20px;border-bottom:1px solid var(--line);cursor:pointer}
+.step-items>.check:last-child{border-bottom:0}
+.check input{position:absolute;opacity:0;width:1px;height:1px}
+.box{flex:none;width:26px;height:26px;border:2px solid var(--muted);border-radius:7px;background:var(--panel);display:grid;place-items:center}
+.box::after{content:"";width:12px;height:6px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translateY(-1px);opacity:0}
+.check input:checked+.box{background:var(--ok);border-color:var(--ok)}
+.check input:checked+.box::after{opacity:1}
+.check:has(input:checked){background:var(--ok-soft)}
+.check-text{min-width:0}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--fg);max-width:18rem}
+.field.wide{max-width:none}
+.input{font:inherit;font-weight:400;color:var(--fg);background:var(--panel);border:1.5px solid var(--muted);border-radius:8px;padding:10px 12px;min-width:0;width:100%}
+textarea.input{resize:vertical;min-height:6.5rem}
+.issue{padding:16px 20px 20px;gap:14px}
+.issue-q{margin:0;font-weight:500}
+.seg{display:inline-flex;align-self:flex-start;border:1.5px solid var(--muted);border-radius:10px;overflow:hidden}
+.seg-opt{position:relative;cursor:pointer}
+.seg-opt input{position:absolute;opacity:0;width:1px;height:1px}
+.seg-opt span{display:block;min-width:5.5rem;padding:10px 18px;text-align:center;font-weight:600}
+.seg-opt+.seg-opt span{border-left:1.5px solid var(--muted)}
+.seg-opt input:checked+span{background:var(--brand);color:#fff}
+.follow{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.follow[hidden]{display:none}
+.follow .check:last-child{border-bottom:0}
+.submitbar{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 20px;box-shadow:0 -6px 18px rgba(17,26,46,.08)}
+.submit-progress{flex:1 1 14rem;display:flex;flex-direction:column;gap:6px;min-width:0}
+.submit-count b{font-weight:600}
+.btn{font:inherit;font-weight:600;color:#fff;background:var(--brand);border:0;border-radius:10px;padding:12px 22px;cursor:pointer}
+.btn:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
+.saved{margin:0;flex-basis:100%;color:var(--warn);font-weight:600}
+
+details{font-size:14px;color:var(--muted)}
+summary{cursor:pointer;color:var(--fg);font-weight:500}
+details p{margin:8px 0 0;max-width:78ch}
+@media (max-width:820px){.hero-band{padding:10px 18px}.hero-body{grid-template-columns:minmax(0,1fr);padding:22px 18px 24px}.slat{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.slat-state{grid-column:1 / -1;justify-self:start}.big{font-size:46px}}
+@media print{.tabs,.submitbar{display:none}.panel[hidden]{display:flex}.panel+.panel{break-before:page}}
+</style>
+</head>
+<body>
+<p class="sample"><b>Example data.</b> Every number on this page is made up to show the layout. None of it is a real result for Armando, and the goals are placeholders.</p>
+<div class="page">
+  <header class="hero">
+    <p class="hero-band">Same Day Garage Door Services</p>
+    <div class="hero-body">
+    <div class="hero-text">
+      <h1>Armando</h1>
+      <p class="hero-sub">Install scorecard, month to date: Dec 1 to Dec 14, 2026</p>
+      <p class="hero-thesis">Met 4 of 7 goals.</p>
+      <p class="hero-next">Watch go-backs, process compliance and customer happiness.</p>
+    </div>
+    <div class="door" id="door">
+      <p class="door-cap" id="door-cap">One panel for each goal. Green is on target, light red is watch, dark red is off target.</p>
+      <ul class="slats" aria-labelledby="door-cap">
+        <li class="slat warn"><span class="slat-name">Go-backs</span><span class="slat-val">8%</span><span class="slat-state">Watch</span></li>
+        <li class="slat ok"><span class="slat-name">Finished in one visit</span><span class="slat-val">92%</span><span class="slat-state">On target</span></li>
+        <li class="slat ok"><span class="slat-name">First arrival</span><span class="slat-val">8:25 AM</span><span class="slat-state">On target</span></li>
+        <li class="slat warn"><span class="slat-name">Process compliance</span><span class="slat-val">93%</span><span class="slat-state">Watch</span></li>
+        <li class="slat ok"><span class="slat-name">QC inspection score</span><span class="slat-val">98</span><span class="slat-state">On target</span></li>
+        <li class="slat warn"><span class="slat-name">Customer happiness</span><span class="slat-val">4.3</span><span class="slat-state">Watch</span></li>
+        <li class="slat ok"><span class="slat-name">Disputes</span><span class="slat-val">0</span><span class="slat-state">On target</span></li>
+      </ul>
+    </div>
+    </div>
+  </header>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button class="tab" type="button" role="tab" id="tab-month-to-date" data-tab="month-to-date" aria-selected="true">Month to Date</button>
+    <button class="tab" type="button" role="tab" id="tab-last-30-days" data-tab="last-30-days" aria-selected="false">Last 30 Days</button>
+    <button class="tab" type="button" role="tab" id="tab-job-compliance" data-tab="job-compliance" aria-selected="false">Job Compliance</button>
+    <button class="tab" type="button" role="tab" id="tab-job-checklist" data-tab="job-checklist" aria-selected="false">Job Checklist</button>
+    <button class="tab" type="button" role="tab" id="tab-insights" data-tab="insights" aria-selected="false">Insights</button>
+    <button class="tab" type="button" role="tab" id="tab-goals" data-tab="goals" aria-selected="false">Goals</button>
+  </nav>
+  <section class="panel" id="month-to-date" role="tabpanel" aria-labelledby="tab-month-to-date">
+    <p class="take"><b>Month to date:</b> Dec 1 to Dec 14, 2026. 13 installs over 11 days worked.</p>
+    <div class="grid">
+      <article class="card kpi warn" id="mtd-goback">
+        <div class="card-top"><h3>Go-backs</h3><span class="pill warn">Watch</span></div>
+        <p class="big">8%</p>
+        <div class="meter" aria-hidden="true"><span class="meter-fill warn" style="width:53.333333333333336%"></span><span class="meter-tick" style="left:33.333333333333336%"></span></div>
+        <div class="meter-ends" aria-hidden="true"><span>0%</span><span>15%</span></div>
+        <p class="sub"><b>1</b> of <b>13</b> installs needed a return visit.</p>
+        <p class="target">Goal: 5% or less</p>
+      </article>
+      <article class="card kpi ok" id="mtd-onevisit">
+        <div class="card-top"><h3>Finished in one visit</h3><span class="pill ok">On target</span></div>
+        <p class="big">92%</p>
+        <div class="meter" aria-hidden="true"><span class="meter-fill ok" style="width:73.33333333333333%"></span><span class="meter-tick" style="left:66.66666666666667%"></span></div>
+        <div class="meter-ends" aria-hidden="true"><span>70%</span><span>100%</span></div>
+        <p class="sub"><b>12</b> of <b>13</b> installs. Misses caused before the install started: <b>1</b> of <b>1</b>.</p>
+        <p class="target">Goal: 90% or more</p>
+      </article>
+      <article class="card kpi ok" id="mtd-arrival">
+        <div class="card-top"><h3>First arrival</h3><span class="pill ok">On target</span></div>
+        <p class="big">8:25 AM</p>
+        <div class="meter" aria-hidden="true"><span class="meter-fill ok" style="width:41.666666666666664%"></span><span class="meter-tick" style="left:50%"></span></div>
+        <div class="meter-ends" aria-hidden="true"><span>8:00 AM</span><span>9:00 AM</span></div>
+        <p class="sub">Typical first arrival against a start time of 8:30 AM. Late on <b>2</b> of <b>11</b> days.</p>
+        <p class="target">Goal: by 8:30 AM</p>
+      </article>
+      <article class="card kpi warn" id="mtd-process">
+        <div class="card-top"><h3>Process compliance</h3><span class="pill warn">Watch</span></div>
+        <p class="big">93%</p>
+        <div class="meter" aria-hidden="true"><span class="meter-fill warn" style="width:65%"></span><span class="meter-tick" style="left:75%"></span></div>
+        <div class="meter-ends" aria-hidden="true"><span>80%</span><span>100%</span></div>
+        <p class="sub"><b>113</b> of <b>122</b> checklist and daily protocol items done.</p>
+        <p class="target">Goal: 95% or more</p>
+      </article>
+      <article class="card kpi ok" id="mtd-qc">
+        <div class="card-top"><h3>QC inspection score</h3><span class="pill ok">On target</span></div>
+        <p class="big">98 <small>out of 100</small></p>
+        <div class="meter" aria-hidden="true"><span class="meter-fill ok" style="width:93.33333333333333%"></span><span class="meter-tick" style="left:66.66666666666667%"></span></div>
+        <div class="meter-ends" aria-hidden="true"><span>70</span><span>100</span></div>
+        <p class="sub"><b>2</b> installs inspected. QC disagreed with the checklist on <b>0</b>.</p>
+        <p class="target">Goal: 90 or more</p>
+      </article>
+      <article class="card kpi warn" id="mtd-happy">
+        <div class="card-top"><h3>Customer happiness</h3><span class="pill warn">Watch</span></div>
+        <p class="big">4.3 <small>out of 5</small></p>
+        <div class="meter" aria-hidden="true"><span class="meter-fill warn" style="width:64.99999999999999%"></span><span class="meter-tick" style="left:75%"></span></div>
+        <div class="meter-ends" aria-hidden="true"><span>3</span><span>5</span></div>
+        <p class="sub">Day 3 call, <b>10</b> customers reached. Reviews on <b>1</b> of <b>13</b> installs.</p>
+        <p class="target">Goal: 4.5 or more</p>
+      </article>
+      <article class="card kpi ok" id="mtd-disputes">
+        <div class="card-top"><h3>Disputes</h3><span class="pill ok">On target</span></div>
+        <p class="big">0</p>
+        
+        <p class="sub">Customer disputes on installs in this window.</p>
+        <p class="target">Goal: zero</p>
+      </article>
+      <article class="card kpi" id="mtd-perday">
+        <div class="card-top"><h3>Installs per day worked</h3><span class="pill none">Not graded</span></div>
+        <p class="big">1.2</p>
+        <p class="sub"><b>13</b> installs over <b>11</b> days. Second job taken on <b>2</b> of <b>2</b> days it was required.</p>
+        <p class="target">Capacity figure. It reflects scheduling as much as the installer.</p>
+      </article>
+    </div>
+    <article class="card" id="mtd-causes">
+      <h3>Why installs did not finish in one visit</h3>
+      <p class="sub">Each miss is tagged with who caused it, so a sales, ordering or warehouse miss is not charged to the installer.</p>
+      <div class="wrap"><table>
+        <thead><tr><th>Cause</th><th>Who owns it</th><th class="n">Installs</th><th aria-hidden="true"></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Installer</th><td class="muted">Install team</td><td class="n">0</td><td class="barcell"><span class="track"><span class="bar" style="width:0%"></span></span></td></tr>
+          <tr><th scope="row">Wrong or damaged product</th><td class="muted">Product manager and warehouse</td><td class="n">0</td><td class="barcell"><span class="track"><span class="bar" style="width:0%"></span></span></td></tr>
+          <tr><th scope="row">Missing parts</th><td class="muted">Warehouse</td><td class="n">1</td><td class="barcell"><span class="track"><span class="bar" style="width:100%"></span></span></td></tr>
+          <tr><th scope="row">Measurement off</th><td class="muted">Salesman</td><td class="n">0</td><td class="barcell"><span class="track"><span class="bar" style="width:0%"></span></span></td></tr>
+          <tr><th scope="row">Customer</th><td class="muted">Nobody on the team</td><td class="n">0</td><td class="barcell"><span class="track"><span class="bar" style="width:0%"></span></span></td></tr>
+        </tbody>
+      </table></div>
+    </article>
+  </section>
+  <section class="panel" id="last-30-days" role="tabpanel" aria-labelledby="tab-last-30-days" hidden>
+    <p class="take"><b>Last 30 days:</b> Nov 15 to Dec 14, 2026. 27 installs over 23 days worked.</p>
+    <div class="grid">
+      <article class="card kpi ok" id="d30-goback">
+        <div class="card-top"><h3>Go-backs</h3><span class="pill ok">On target</span></div>
+        <p class="big">4%</p>
+        <div class="meter" aria-hidden="true"><span class="meter-fill ok" style="width:26.666666666666668%"></span><span class="meter-tick" style="left:33.333333333333336%"></span></div>
+        <div class="meter-ends" aria-hidden="true"><span>0%</span><span>15%</span></div>
+        <p class="sub"><b>1</b> of <b>27</b> installs needed a return visit.</p>
+        <p class="target">Goal: 5% or less</p>
+      </article>
+      <article class="card kpi ok" id="d30-onevisit">
+        <div class="card-top"><h3>Finished in one visit</h3><span class="pill ok">On target</span></div>
+        <p class="big">93%</p>
+        <div class="meter" aria-hidden="true"><span class="meter-fill ok" style="width:76.66666666666667%"></span><span class="meter-tick" style="left:66.66666666666667%"></span></div>
+        <div class="meter-ends" aria-hidden="true"><span>70%</span><span>100%</span></div>
+        <p class="sub"><b>25</b> of <b>27</b> installs. Misses caused before the install started: <b>1</b> of <b>2</b>.</p>
+        <p class="target">Goal: 90% or more</p>
+      </article>
+      <article class="card kpi ok" id="d30-arrival">
+        <div class="card-top"><h3>First arrival</h3><span class="pill ok">On target</span></div>
+        <p class="big">8:24 AM</p>
+        <div class="meter" aria-hidden="true"><span class="meter-fill ok" style="width:40%"></span><span class="meter-tick" style="left:50%"></span></div>
+        <div class="meter-ends" aria-hidden="true"><span>8:00 AM</span><span>9:00 AM</span></div>
+        <p class="sub">Typical first arrival against a start time of 8:30 AM. Late on <b>4</b> of <b>23</b> days.</p>
+        <p class="target">Goal: by 8:30 AM</p>
+      </article>
+      <article class="card kpi warn" id="d30-process">
+        <div class="card-top"><h3>Process compliance</h3><span class="pill warn">Watch</span></div>
+        <p class="big">94%</p>
+        <div class="meter" aria-hidden="true"><span class="meter-fill warn" style="width:70%"></span><span class="meter-tick" style="left:75%"></span></div>
+        <div class="meter-ends" aria-hidden="true"><span>80%</span><span>100%</span></div>
+        <p class="sub"><b>235</b> of <b>251</b> checklist and daily protocol items done.</p>
+        <p class="target">Goal: 95% or more</p>
+      </article>
+      <article class="card kpi ok" id="d30-qc">
+        <div class="card-top"><h3>QC inspection score</h3><span class="pill ok">On target</span></div>
+        <p class="big">95 <small>out of 100</small></p>
+        <div class="meter" aria-hidden="true"><span class="meter-fill ok" style="width:83.33333333333333%"></span><span class="meter-tick" style="left:66.66666666666667%"></span></div>
+        <div class="meter-ends" aria-hidden="true"><span>70</span><span>100</span></div>
+        <p class="sub"><b>6</b> installs inspected. QC disagreed with the checklist on <b>1</b>.</p>
+        <p class="target">Goal: 90 or more</p>
+      </article>
+      <article class="card kpi ok" id="d30-happy">
+        <div class="card-top"><h3>Customer happiness</h3><span class="pill ok">On target</span></div>
+        <p class="big">4.5 <small>out of 5</small></p>
+        <div class="meter" aria-hidden="true"><span class="meter-fill ok" style="width:75%"></span><span class="meter-tick" style="left:75%"></span></div>
+        <div class="meter-ends" aria-hidden="true"><span>3</span><span>5</span></div>
+        <p class="sub">Day 3 call, <b>22</b> customers reached. Reviews on <b>2</b> of <b>27</b> installs.</p>
+        <p class="target">Goal: 4.5 or more</p>
+      </article>
+      <article class="card kpi ok" id="d30-disputes">
+        <div class="card-top"><h3>Disputes</h3><span class="pill ok">On target</span></div>
+        <p class="big">0</p>
+        
+        <p class="sub">Customer disputes on installs in this window.</p>
+        <p class="target">Goal: zero</p>
+      </article>
+      <article class="card kpi" id="d30-perday">
+        <div class="card-top"><h3>Installs per day worked</h3><span class="pill none">Not graded</span></div>
+        <p class="big">1.2</p>
+        <p class="sub"><b>27</b> installs over <b>23</b> days. Second job taken on <b>4</b> of <b>4</b> days it was required.</p>
+        <p class="target">Capacity figure. It reflects scheduling as much as the installer.</p>
+      </article>
+    </div>
+    <article class="card" id="d30-causes">
+      <h3>Why installs did not finish in one visit</h3>
+      <p class="sub">Each miss is tagged with who caused it, so a sales, ordering or warehouse miss is not charged to the installer.</p>
+      <div class="wrap"><table>
+        <thead><tr><th>Cause</th><th>Who owns it</th><th class="n">Installs</th><th aria-hidden="true"></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Installer</th><td class="muted">Install team</td><td class="n">1</td><td class="barcell"><span class="track"><span class="bar" style="width:100%"></span></span></td></tr>
+          <tr><th scope="row">Wrong or damaged product</th><td class="muted">Product manager and warehouse</td><td class="n">0</td><td class="barcell"><span class="track"><span class="bar" style="width:0%"></span></span></td></tr>
+          <tr><th scope="row">Missing parts</th><td class="muted">Warehouse</td><td class="n">1</td><td class="barcell"><span class="track"><span class="bar" style="width:100%"></span></span></td></tr>
+          <tr><th scope="row">Measurement off</th><td class="muted">Salesman</td><td class="n">0</td><td class="barcell"><span class="track"><span class="bar" style="width:0%"></span></span></td></tr>
+          <tr><th scope="row">Customer</th><td class="muted">Nobody on the team</td><td class="n">0</td><td class="barcell"><span class="track"><span class="bar" style="width:0%"></span></span></td></tr>
+        </tbody>
+      </table></div>
+    </article>
+  </section>
+  <section class="panel" id="job-compliance" role="tabpanel" aria-labelledby="tab-job-compliance" hidden>
+    <p class="take"><b>Armando</b> did <b>158</b> of <b>168</b> per-job items and <b>77</b> of <b>83</b> daily items from Nov 15 to Dec 14, 2026. Each item is checked against a record, not against the installer's word.</p>
+    <article class="card" id="daily">
+      <h3>Daily protocol</h3>
+      <div class="wrap"><table>
+        <thead><tr><th>Item</th><th>Checked against</th><th class="n">Done</th><th>Rate</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Left the warehouse by 8:00 AM</th><td class="muted">Truck GPS</td><td class="n">22 of 23 days</td><td class="ratecell"><span class="rate"><span class="track"><span class="bar ok" style="width:96%"></span></span><b class="">96%</b></span></td></tr>
+          <tr><th scope="row">Arrived at the first job by 8:30 AM</th><td class="muted">ServiceTitan arrival time</td><td class="n">19 of 23 days</td><td class="ratecell"><span class="rate"><span class="track"><span class="bar bad" style="width:83%"></span></span><b class="t-bad">83%</b></span></td></tr>
+          <tr><th scope="row">Truck inventory verified</th><td class="muted">Morning load sign-off</td><td class="n">22 of 23 days</td><td class="ratecell"><span class="rate"><span class="track"><span class="bar ok" style="width:96%"></span></span><b class="">96%</b></span></td></tr>
+          <tr><th scope="row">Second job taken when delivery was confirmed by 12:00 PM</th><td class="muted">Dispatch log</td><td class="n">4 of 4 days</td><td class="ratecell"><span class="rate"><span class="track"><span class="bar ok" style="width:100%"></span></span><b class="">100%</b></span></td></tr>
+          <tr><th scope="row">Back at the warehouse and loaded when done by 2:00 PM</th><td class="muted">Truck GPS and warehouse sign-off</td><td class="n">10 of 10 days</td><td class="ratecell"><span class="rate"><span class="track"><span class="bar ok" style="width:100%"></span></span><b class="">100%</b></span></td></tr>
+        </tbody>
+      </table></div>
+    </article>
+    <article class="card" id="jobitems">
+      <h3>Per-job items</h3>
+      <div class="wrap"><table>
+        <thead><tr><th>Item</th><th>Checked against</th><th class="n">Done</th><th>Rate</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Pre-install checklist sent before tear-down</th><td class="muted">Form time against job start</td><td class="n">27 of 27 jobs</td><td class="ratecell"><span class="rate"><span class="track"><span class="bar ok" style="width:100%"></span></span><b class="">100%</b></span></td></tr>
+          <tr><th scope="row">Post-install checklist sent before leaving</th><td class="muted">Form time against job close</td><td class="n">27 of 27 jobs</td><td class="ratecell"><span class="rate"><span class="track"><span class="bar ok" style="width:100%"></span></span><b class="">100%</b></span></td></tr>
+          <tr><th scope="row">Before photos</th><td class="muted">Photos on the job</td><td class="n">26 of 27 jobs</td><td class="ratecell"><span class="rate"><span class="track"><span class="bar ok" style="width:96%"></span></span><b class="">96%</b></span></td></tr>
+          <tr><th scope="row">After photos</th><td class="muted">Photos on the job</td><td class="n">27 of 27 jobs</td><td class="ratecell"><span class="rate"><span class="track"><span class="bar ok" style="width:100%"></span></span><b class="">100%</b></span></td></tr>
+          <tr><th scope="row">Walk-through video</th><td class="muted">Video on the job</td><td class="n">20 of 27 jobs</td><td class="ratecell"><span class="rate"><span class="track"><span class="bar bad" style="width:74%"></span></span><b class="t-bad">74%</b></span></td></tr>
+          <tr><th scope="row">Homeowner handoff: opener shown, safety reviewed, warranty given</th><td class="muted">Post-install checklist, confirmed on the Day 3 call</td><td class="n">25 of 27 jobs</td><td class="ratecell"><span class="rate"><span class="track"><span class="bar warn" style="width:93%"></span></span><b class="t-warn">93%</b></span></td></tr>
+          <tr><th scope="row">Issue called in to the office and logged, when one was found</th><td class="muted">Job notes and office call log</td><td class="n">6 of 6 jobs</td><td class="ratecell"><span class="rate"><span class="track"><span class="bar ok" style="width:100%"></span></span><b class="">100%</b></span></td></tr>
+        </tbody>
+      </table></div>
+    </article>
+    <article class="card" id="jobs">
+      <h3>Job by job</h3>
+      <p class="sub">Newest first. QC columns are filled only on installs the inspector visited. Differs means QC found something the checklist reported as done.</p>
+      <div class="wrap"><table class="jobgrid">
+        <thead><tr><th>Date</th><th class="n">Job</th><th>Type</th><th class="c">Pre</th><th class="c">Post</th><th class="c">Before</th><th class="c">After</th><th class="c">Video</th><th class="c">Handoff</th><th class="c">Issue</th><th class="n">QC</th><th class="c">QC vs checklist</th></tr></thead>
+        <tbody>
+          <tr><td>Dec 14</td><td class="n">48370</td><td>Special Order Door Install</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk no">✗</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c na">n/a</td><td class="n">—</td><td class="c na">—</td></tr>
+          <tr><td>Dec 12</td><td class="n">48365</td><td>Special Order Door Install</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="n">—</td><td class="c na">—</td></tr>
+          <tr><td>Dec 12</td><td class="n">48354</td><td>Door Install</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk no">✗</span></td><td class="c na">n/a</td><td class="n">100</td><td class="c t-ok">Agrees</td></tr>
+          <tr><td>Dec 11</td><td class="n">48339</td><td>Door Install</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk no">✗</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c na">n/a</td><td class="n">—</td><td class="c na">—</td></tr>
+          <tr><td>Dec 10</td><td class="n">48330</td><td>Section Replacement</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk no">✗</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c na">n/a</td><td class="n">—</td><td class="c na">—</td></tr>
+          <tr><td>Dec 9</td><td class="n">48321</td><td>Door Install</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk no">✗</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="n">—</td><td class="c na">—</td></tr>
+          <tr><td>Dec 8</td><td class="n">48311</td><td>Door Install</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c na">n/a</td><td class="n">—</td><td class="c na">—</td></tr>
+          <tr><td>Dec 7</td><td class="n">48293</td><td>Door Install</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="n">—</td><td class="c na">—</td></tr>
+          <tr><td>Dec 5</td><td class="n">48288</td><td>Section Replacement</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk no">✗</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c na">n/a</td><td class="n">—</td><td class="c na">—</td></tr>
+          <tr><td>Dec 3</td><td class="n">48281</td><td>Special Order Door Install</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c na">n/a</td><td class="n">—</td><td class="c na">—</td></tr>
+          <tr><td>Dec 3</td><td class="n">48265</td><td>Door Install</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c na">n/a</td><td class="n">—</td><td class="c na">—</td></tr>
+          <tr><td>Dec 2</td><td class="n">48261</td><td>Door Install</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c na">n/a</td><td class="n">96</td><td class="c t-ok">Agrees</td></tr>
+          <tr><td>Dec 1</td><td class="n">48250</td><td>Door + Opener Install</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c na">n/a</td><td class="n">—</td><td class="c na">—</td></tr>
+          <tr><td>Nov 30</td><td class="n">48240</td><td>Special Order Door Install</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c na">n/a</td><td class="n">91</td><td class="c t-ok">Agrees</td></tr>
+          <tr><td>Nov 28</td><td class="n">48237</td><td>Door + Opener Install</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk no">✗</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c na">n/a</td><td class="n">—</td><td class="c na">—</td></tr>
+          <tr><td>Nov 27</td><td class="n">48234</td><td>Special Order Door Install</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="n">—</td><td class="c na">—</td></tr>
+          <tr><td>Nov 25</td><td class="n">48230</td><td>Door Install</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c na">n/a</td><td class="n">—</td><td class="c na">—</td></tr>
+          <tr><td>Nov 24</td><td class="n">48218</td><td>Door Install</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c na">n/a</td><td class="n">89</td><td class="c t-ok">Agrees</td></tr>
+          <tr><td>Nov 23</td><td class="n">48205</td><td>Door Install</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk no">✗</span></td><td class="c"><span class="mk no">✗</span></td><td class="c na">n/a</td><td class="n">—</td><td class="c na">—</td></tr>
+          <tr><td>Nov 21</td><td class="n">48202</td><td>Door Install</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c na">n/a</td><td class="n">95</td><td class="c t-ok">Agrees</td></tr>
+          <tr><td>Nov 21</td><td class="n">48194</td><td>Section Replacement</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk no">✗</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c na">n/a</td><td class="n">96</td><td class="c t-bad">Differs</td></tr>
+          <tr><td>Nov 20</td><td class="n">48178</td><td>Door + Opener Install</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="n">—</td><td class="c na">—</td></tr>
+          <tr><td>Nov 19</td><td class="n">48164</td><td>Door Install</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c na">n/a</td><td class="n">—</td><td class="c na">—</td></tr>
+          <tr><td>Nov 18</td><td class="n">48157</td><td>Door + Opener Install</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="n">—</td><td class="c na">—</td></tr>
+          <tr><td>Nov 17</td><td class="n">48149</td><td>Door Install</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c na">n/a</td><td class="n">—</td><td class="c na">—</td></tr>
+          <tr><td>Nov 16</td><td class="n">48137</td><td>Section Replacement</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c na">n/a</td><td class="n">—</td><td class="c na">—</td></tr>
+          <tr><td>Nov 16</td><td class="n">48128</td><td>Section Replacement</td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c"><span class="mk yes">✓</span></td><td class="c na">n/a</td><td class="n">—</td><td class="c na">—</td></tr>
+        </tbody>
+      </table></div>
+    </article>
+  </section>
+  <section class="panel" id="job-checklist" role="tabpanel" aria-labelledby="tab-job-checklist" hidden>
+    <p class="take">What Armando fills out on his phone at every job, taken from the Installation System SOP. This is a preview of the fields. It does not save anything yet.</p>
+    <form id="jobform" novalidate>
+      <section class="step" id="step-job">
+        <label class="field" for="jf-job">Job number<input class="input" id="jf-job" name="jobnumber" type="text" inputmode="numeric" autocomplete="off"></label>
+      </section>
+      <section class="step" id="step-pre" role="group" aria-labelledby="step-pre-h">
+        <div class="step-head"><span class="step-num">1</span><h3 id="step-pre-h">Before tear-down</h3><span class="step-count" data-count="step-pre">0 of 7</span></div>
+        <div class="step-items">
+          <label class="check" for="jf-1"><input type="checkbox" id="jf-1" data-req><span class="box" aria-hidden="true"></span><span class="check-text">Opening measured: width, height and headroom match the order</span></label>
+          <label class="check" for="jf-2"><input type="checkbox" id="jf-2" data-req><span class="box" aria-hidden="true"></span><span class="check-text">Site checked for existing damage, obstructions and structural issues</span></label>
+          <label class="check" for="jf-3"><input type="checkbox" id="jf-3" data-req><span class="box" aria-hidden="true"></span><span class="check-text">Work area clear and safe to begin</span></label>
+          <label class="check" for="jf-4"><input type="checkbox" id="jf-4" data-req><span class="box" aria-hidden="true"></span><span class="check-text">Correct door and parts delivered</span></label>
+          <label class="check" for="jf-5"><input type="checkbox" id="jf-5" data-req><span class="box" aria-hidden="true"></span><span class="check-text">All track, springs and hardware on site</span></label>
+          <label class="check" for="jf-6"><input type="checkbox" id="jf-6" data-req><span class="box" aria-hidden="true"></span><span class="check-text">Nothing missing, or missing parts resolved before tear-down</span></label>
+          <label class="check" for="jf-7"><input type="checkbox" id="jf-7" data-req><span class="box" aria-hidden="true"></span><span class="check-text">Before photos taken of the whole work area</span></label>
+        </div>
+      </section>
+      <section class="step" id="step-post" role="group" aria-labelledby="step-post-h">
+        <div class="step-head"><span class="step-num">2</span><h3 id="step-post-h">Before leaving</h3><span class="step-count" data-count="step-post">0 of 8</span></div>
+        <div class="step-items">
+          <label class="check" for="jf-8"><input type="checkbox" id="jf-8" data-req><span class="box" aria-hidden="true"></span><span class="check-text">Door balanced</span></label>
+          <label class="check" for="jf-9"><input type="checkbox" id="jf-9" data-req><span class="box" aria-hidden="true"></span><span class="check-text">Opener works</span></label>
+          <label class="check" for="jf-10"><input type="checkbox" id="jf-10" data-req><span class="box" aria-hidden="true"></span><span class="check-text">Safety sensors work</span></label>
+          <label class="check" for="jf-11"><input type="checkbox" id="jf-11" data-req><span class="box" aria-hidden="true"></span><span class="check-text">Paint checked</span></label>
+          <label class="check" for="jf-12"><input type="checkbox" id="jf-12" data-req><span class="box" aria-hidden="true"></span><span class="check-text">Blemishes and defects fixed</span></label>
+          <label class="check" for="jf-13"><input type="checkbox" id="jf-13" data-req><span class="box" aria-hidden="true"></span><span class="check-text">Job site clean and free of debris</span></label>
+          <label class="check" for="jf-14"><input type="checkbox" id="jf-14" data-req><span class="box" aria-hidden="true"></span><span class="check-text">After photos taken of the whole work area</span></label>
+          <label class="check" for="jf-15"><input type="checkbox" id="jf-15" data-req><span class="box" aria-hidden="true"></span><span class="check-text">Full walk-through video recorded</span></label>
+        </div>
+      </section>
+      <section class="step" id="step-handoff" role="group" aria-labelledby="step-handoff-h">
+        <div class="step-head"><span class="step-num">3</span><h3 id="step-handoff-h">Homeowner handoff</h3><span class="step-count" data-count="step-handoff">0 of 3</span></div>
+        <div class="step-items">
+          <label class="check" for="jf-16"><input type="checkbox" id="jf-16" data-req><span class="box" aria-hidden="true"></span><span class="check-text">Opener operation shown to the homeowner</span></label>
+          <label class="check" for="jf-17"><input type="checkbox" id="jf-17" data-req><span class="box" aria-hidden="true"></span><span class="check-text">Safety features reviewed</span></label>
+          <label class="check" for="jf-18"><input type="checkbox" id="jf-18" data-req><span class="box" aria-hidden="true"></span><span class="check-text">Warranty information handed over</span></label>
+        </div>
+      </section>
+      <section class="step" id="step-issues" role="group" aria-labelledby="step-issues-h">
+        <div class="step-head"><span class="step-num">4</span><h3 id="step-issues-h">Issues</h3></div>
+        <div class="step-items issue">
+          <p class="issue-q" id="jf-issue-q">Any damage, stucco or visible issue on this job?</p>
+          <div class="seg" role="radiogroup" aria-labelledby="jf-issue-q">
+            <label class="seg-opt" for="jf-issue-no"><input type="radio" id="jf-issue-no" name="jfissue" value="no" checked><span>No</span></label>
+            <label class="seg-opt" for="jf-issue-yes"><input type="radio" id="jf-issue-yes" name="jfissue" value="yes"><span>Yes</span></label>
+          </div>
+          <label class="field wide" for="jf-issue-text">Give Details<textarea class="input" id="jf-issue-text" name="issuetext" rows="4" placeholder="What is the issue, where is it, and what needs to happen next?"></textarea></label>
+          <div class="follow" id="jf-follow" hidden>
+            <label class="check" for="jf-issue-office"><input type="checkbox" id="jf-issue-office"><span class="box" aria-hidden="true"></span><span class="check-text">Office called before leaving</span></label>
+            <label class="check" for="jf-issue-owner"><input type="checkbox" id="jf-issue-owner"><span class="box" aria-hidden="true"></span><span class="check-text">Homeowner told, including any delay in fixing it</span></label>
+          </div>
+        </div>
+      </section>
+      <div class="submitbar">
+        <div class="submit-progress">
+          <span class="submit-count"><b id="jf-count">0 of 18</b> required items done</span>
+          <span class="track" aria-hidden="true"><span class="bar ok" id="jf-bar" style="width:0%"></span></span>
+        </div>
+        <button class="btn" id="jf-submit" type="submit" disabled>Submit checklist</button>
+        <p class="saved" id="jf-saved" hidden>Preview only. Nothing was saved.</p>
+      </div>
+    </form>
+  </section>
+  <section class="panel" id="insights" role="tabpanel" aria-labelledby="tab-insights" hidden>
+    <p class="take">Read from the last 30 days, Nov 15 to Dec 14, 2026. The live version adds a written weekly read here, as on the tech scorecards.</p>
+    <div class="grid">
+      <article class="card" id="ins-gap"><h3>Biggest process gap</h3><p class="big">74%</p><p class="sub"><b>Walk-through video</b> is the item done least often when it applied. Every other item is at or above that rate.</p></article>
+      <article class="card" id="ins-upstream"><h3>Where the misses come from</h3><p class="big">1 <small>of 2</small></p><p class="sub">Installs that did not finish in one visit because of product, parts or measurements. Those are fixed before the install starts, not by the installer.</p></article>
+      <article class="card" id="ins-qc"><h3>Checklist against QC</h3><p class="big">1 <small>of 6</small></p><p class="sub">Inspected installs where QC found something the checklist reported as done. This is the number that says whether the checklist can be trusted.</p></article>
+      <article class="card" id="ins-mornings"><h3>Mornings</h3><p class="big">8:24 AM</p><p class="sub">Typical first arrival. Late on <b>4</b> days: Nov 16, Nov 25, Dec 1, Dec 7.</p></article>
+      <article class="card" id="ins-second"><h3>Second jobs</h3><p class="big">4 <small>of 4</small></p><p class="sub">Days a second job was taken, out of days one was required because delivery was confirmed by 12:00 PM.</p></article>
+      <article class="card" id="ins-customers"><h3>Customers</h3><p class="big">4.5 <small>out of 5</small></p><p class="sub">Day 3 calls with <b>22</b> customers, with <b>2</b> reviews and <b>0</b> disputes.</p></article>
+    </div>
+  </section>
+  <section class="panel" id="goals" role="tabpanel" aria-labelledby="tab-goals" hidden>
+    <p class="take"><b>Armando</b> has met <b>4</b> of <b>7</b> goals month to date and <b>6</b> of <b>7</b> over the last 30 days. The goals are the same for every installer. These are placeholders until the real ones are set.</p>
+    <article class="card" id="goal-list">
+      <h3>Goals</h3>
+      <div class="wrap"><table class="goaltable">
+        <thead><tr><th>Goal</th><th>Target</th><th>Month to date</th><th>Last 30 days</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span class="goal-name">Go-backs</span><span class="goal-what">Installs that needed a return visit</span></th>
+            <td class="goal-target">5% or less</td>
+            <td class="goal-now"><span class="goal-val">8%</span> <span class="pill warn">Watch</span><div class="meter" aria-hidden="true"><span class="meter-fill warn" style="width:53.333333333333336%"></span><span class="meter-tick" style="left:33.333333333333336%"></span></div>
+        <div class="meter-ends" aria-hidden="true"><span>0%</span><span>15%</span></div></td>
+            <td class="goal-now"><span class="goal-val">4%</span> <span class="pill ok">On target</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="goal-name">Finished in one visit</span><span class="goal-what">Installs done on the first trip</span></th>
+            <td class="goal-target">90% or more</td>
+            <td class="goal-now"><span class="goal-val">92%</span> <span class="pill ok">On target</span><div class="meter" aria-hidden="true"><span class="meter-fill ok" style="width:73.33333333333333%"></span><span class="meter-tick" style="left:66.66666666666667%"></span></div>
+        <div class="meter-ends" aria-hidden="true"><span>70%</span><span>100%</span></div></td>
+            <td class="goal-now"><span class="goal-val">93%</span> <span class="pill ok">On target</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="goal-name">First arrival</span><span class="goal-what">Typical arrival at the first job</span></th>
+            <td class="goal-target">by 8:30 AM</td>
+            <td class="goal-now"><span class="goal-val">8:25 AM</span> <span class="pill ok">On target</span><div class="meter" aria-hidden="true"><span class="meter-fill ok" style="width:41.666666666666664%"></span><span class="meter-tick" style="left:50%"></span></div>
+        <div class="meter-ends" aria-hidden="true"><span>8:00 AM</span><span>9:00 AM</span></div></td>
+            <td class="goal-now"><span class="goal-val">8:24 AM</span> <span class="pill ok">On target</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="goal-name">Process compliance</span><span class="goal-what">Checklist and daily items done</span></th>
+            <td class="goal-target">95% or more</td>
+            <td class="goal-now"><span class="goal-val">93%</span> <span class="pill warn">Watch</span><div class="meter" aria-hidden="true"><span class="meter-fill warn" style="width:65%"></span><span class="meter-tick" style="left:75%"></span></div>
+        <div class="meter-ends" aria-hidden="true"><span>80%</span><span>100%</span></div></td>
+            <td class="goal-now"><span class="goal-val">94%</span> <span class="pill warn">Watch</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="goal-name">QC inspection score</span><span class="goal-what">Average inspector rating out of 100</span></th>
+            <td class="goal-target">90 or more</td>
+            <td class="goal-now"><span class="goal-val">98</span> <span class="pill ok">On target</span><div class="meter" aria-hidden="true"><span class="meter-fill ok" style="width:93.33333333333333%"></span><span class="meter-tick" style="left:66.66666666666667%"></span></div>
+        <div class="meter-ends" aria-hidden="true"><span>70</span><span>100</span></div></td>
+            <td class="goal-now"><span class="goal-val">95</span> <span class="pill ok">On target</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="goal-name">Customer happiness</span><span class="goal-what">Average Day 3 call answer out of 5</span></th>
+            <td class="goal-target">4.5 or more</td>
+            <td class="goal-now"><span class="goal-val">4.3</span> <span class="pill warn">Watch</span><div class="meter" aria-hidden="true"><span class="meter-fill warn" style="width:64.99999999999999%"></span><span class="meter-tick" style="left:75%"></span></div>
+        <div class="meter-ends" aria-hidden="true"><span>3</span><span>5</span></div></td>
+            <td class="goal-now"><span class="goal-val">4.5</span> <span class="pill ok">On target</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="goal-name">Disputes</span><span class="goal-what">Customer disputes on installs</span></th>
+            <td class="goal-target">zero</td>
+            <td class="goal-now"><span class="goal-val">0</span> <span class="pill ok">On target</span></td>
+            <td class="goal-now"><span class="goal-val">0</span> <span class="pill ok">On target</span></td>
+          </tr>
+        </tbody>
+      </table></div>
+    </article>
+  </section>
+  <details>
+    <summary>How each number is worked out</summary>
+    <p><b>Go-backs:</b> installs that needed a return visit, divided by installs completed. <b>Finished in one visit:</b> installs completed on the first trip, divided by installs started. <b>First arrival:</b> the median arrival at the first job across days worked. <b>Process compliance:</b> checklist and daily protocol items done, divided by items that applied. <b>QC inspection score:</b> the average of the inspector's ratings on installs he inspected. <b>Customer happiness:</b> the average answer on the Day 3 call. <b>Disputes:</b> a count.</p>
+    <p>On each bar, the dark line marks the goal. Windows are complete days ending Dec 14, 2026. Month to date starts on the first of that month. Last 30 days is that day and the 29 before it.</p>
+  </details>
+</div>
+<script>
+(function () {
+  var tabs = document.querySelectorAll('.tab'), panels = document.querySelectorAll('.panel');
+  function show(id) {
+    var found = false;
+    panels.forEach(function (p) { if (p.id === id) found = true; });
+    if (!found) return;
+    panels.forEach(function (p) { p.hidden = p.id !== id; });
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', t.dataset.tab === id ? 'true' : 'false'); });
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.tab); try { history.replaceState(null, '', '#' + t.dataset.tab); } catch (e) { location.hash = t.dataset.tab; } }); });
+  function fromHash() { var h = (location.hash || '').slice(1); if (h) show(h); }
+  window.addEventListener('hashchange', fromHash); fromHash();
+  var form = document.getElementById('jobform');
+  if (!form) return;
+  var req = form.querySelectorAll('input[data-req]'), count = document.getElementById('jf-count'), bar = document.getElementById('jf-bar'), btn = document.getElementById('jf-submit'), saved = document.getElementById('jf-saved'), follow = document.getElementById('jf-follow'), yes = document.getElementById('jf-issue-yes'), details = document.getElementById('jf-issue-text');
+  function refresh() {
+    var done = 0; req.forEach(function (b) { if (b.checked) done++; });
+    count.textContent = done + ' of ' + req.length; bar.style.width = (100 * done / req.length) + '%';
+    btn.disabled = done < req.length; saved.hidden = true; follow.hidden = !yes.checked;
+    form.querySelectorAll('[data-count]').forEach(function (c) {
+      var boxes = document.querySelectorAll('#' + c.dataset.count + ' input[data-req]'), d = 0;
+      boxes.forEach(function (b) { if (b.checked) d++; });
+      c.textContent = d + ' of ' + boxes.length; c.classList.toggle('done', d === boxes.length);
+    });
+  }
+  form.addEventListener('change', refresh);
+  details.addEventListener('input', function () { if (details.value.trim() && !yes.checked) { yes.checked = true; refresh(); } });
+  form.addEventListener('submit', function (e) { e.preventDefault(); saved.hidden = false; });
+  refresh();
+})();
+</script>
+</body>
+</html>
