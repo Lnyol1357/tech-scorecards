@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Install Team Scorecard</title>
+<meta name="claude:search" content="Install team scorecard for Same Day Garage Door Services. Tabs for month to date, last 30 days, job compliance, the job checklist and QC inspection form previews, and insights, with KPI cards graded against targets and a table for each installer. All figures are example data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{--color-fg:#17181c;--color-fg-muted:#62656e;--color-bg:#f2f3f5;--color-panel:#fff;--color-border-line:#dfe1e6;--color-ok:#1d7a4c;--color-warn:#c2620a;--color-bad:#b42318;--font-anthropic-sans:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--font-anthropic-serif:'Source Serif 4',Georgia,'Times New Roman',serif;--cds-font-size-caption:13px;--cds-font-size-body:15px;--cds-font-size-heading:18px;--cds-font-size-title:30px;--cds-font-weight-medium:600;--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:14px;--cds-gap-lg:20px;--cds-gap-xl:28px;--cds-pad-xs:5px;--cds-pad-sm:9px;--cds-pad-md:14px;--cds-pad-lg:18px;--cds-pad-xl:24px;--cds-radius:10px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--color-fg:#e9eaee;--color-fg-muted:#a0a4ae;--color-bg:#0f1114;--color-panel:#181b20;--color-border-line:#2b3038;--color-ok:#55c993;--color-warn:#f0a44d;--color-bad:#f27b70;color-scheme:dark}}
+:root[data-theme="dark"]{--color-fg:#e9eaee;--color-fg-muted:#a0a4ae;--color-bg:#0f1114;--color-panel:#181b20;--color-border-line:#2b3038;--color-ok:#55c993;--color-warn:#f0a44d;--color-bad:#f27b70;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);line-height:1.45}
+#dash-root{max-width:1160px;margin:0 auto;padding:22px 16px 56px}
+.dash-select{font:inherit;color:var(--color-fg);background-color:var(--color-panel);border:1px solid var(--color-border-line);border-radius:8px;padding:6px 10px}
+.ins-pill.ins-warn,.ins-pill.ins-bad{border-color:transparent}
+/* Layout: one column of sections under a tab row; cards in an auto-fit grid; tables scroll inside their own wrapper. */
+.ins{display:flex;flex-direction:column;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body);color:var(--color-fg);font-variant-numeric:tabular-nums;min-width:0}
+.ins-sample{margin:0;padding:var(--cds-pad-sm) var(--cds-pad-md);border:1px dashed var(--color-warn);border-radius:var(--cds-radius);font-size:var(--cds-font-size-caption)}
+.ins-sample b{font-weight:var(--cds-font-weight-medium)}
+.ins-head{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:flex-end;justify-content:space-between}
+.ins-title{margin:0;font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);text-wrap:balance}
+.ins-take{margin:var(--cds-gap-xs) 0 0;color:var(--color-fg-muted)}
+.ins-take b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.ins-pick{display:flex;align-items:center;gap:var(--cds-gap-sm);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ins-tabs{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs);border-bottom:1px solid var(--color-border-line);padding-bottom:var(--cds-pad-sm)}
+.ins-tab{font:inherit;font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);background:transparent;border:1px solid var(--color-border-line);border-radius:999px;padding:var(--cds-pad-xs) var(--cds-pad-md);cursor:pointer}
+.ins-tab:hover{color:var(--color-fg)}
+.ins-tab:focus-visible,.ins-btn:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.ins-tab.on{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
+.ins-sec{display:flex;flex-direction:column;gap:var(--cds-gap-lg);min-width:0}
+.ins-sec[hidden]{display:none}
+.ins-h2{margin:0;font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium)}
+.ins-h2 span{color:var(--color-fg-muted);font-weight:400}
+.ins-lede{margin:var(--cds-gap-xs) 0 0;color:var(--color-fg-muted);max-width:70ch}
+.ins-lede b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.ins-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:var(--cds-gap-md)}
+.ins-card{display:flex;flex-direction:column;gap:var(--cds-gap-sm);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.ins-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--cds-gap-sm)}
+.ins-h3{margin:0;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.ins-big{margin:0;font-family:var(--font-anthropic-serif);font-weight:400;font-size:calc(var(--cds-font-size-title)*1.3);line-height:1.1;min-height:1.1em}
+.ins-big b{font-weight:400}
+.ins-big small{font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ins-sub{margin:0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ins-sub b,.ins-sub span[data-draw]{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.ins-target{margin:auto 0 0;padding-top:var(--cds-pad-sm);border-top:1px solid var(--color-border-line);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ins-pill{display:inline-block;white-space:nowrap;font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);border-radius:999px;padding:.1em .65em;border:1px solid var(--color-border-line);color:var(--color-fg-muted)}
+.ins-pill.ins-ok{border-color:var(--color-ok);color:var(--color-ok)}
+.ins-pill.ins-warn{background:var(--color-warn);border-color:var(--color-warn);color:#fff}
+.ins-pill.ins-bad{background:var(--color-bad);border-color:var(--color-bad);color:#fff}
+.ins-wrap{overflow-x:auto;min-width:0}
+.ins-table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption)}
+.ins-table th,.ins-table td{text-align:left;padding:var(--cds-pad-xs) var(--cds-pad-sm);border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.ins-table thead th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);white-space:nowrap;vertical-align:bottom}
+.ins-table tbody th{font-weight:var(--cds-font-weight-medium)}
+.ins-table .n{text-align:right;white-space:nowrap}
+.ins-table .c{text-align:center;white-space:nowrap}
+.ins-table .ins-muted{color:var(--color-fg-muted)}
+.ins-me th,.ins-me td{background:color-mix(in srgb,var(--color-fg) 6%,transparent)}
+.ins-t-warn{color:var(--color-warn);font-weight:var(--cds-font-weight-medium)}
+.ins-t-bad{color:var(--color-bad);font-weight:var(--cds-font-weight-medium)}
+.ins-link{color:var(--color-fg);text-decoration:underline}
+.ins-yes{color:var(--color-ok)}
+.ins-no{color:var(--color-bad);font-weight:var(--cds-font-weight-medium)}
+.ins-na{color:var(--color-fg-muted)}
+.ins-track{display:block;height:.55rem;min-width:5rem;border-radius:999px;background:color-mix(in srgb,var(--color-fg) 8%,transparent);overflow:hidden}
+.ins-bar{display:block;height:100%;width:0;border-radius:999px;background:var(--color-fg)}
+.ins-form{display:flex;flex-direction:column;gap:var(--cds-gap-md);max-width:44rem}
+.ins-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:var(--cds-gap-md)}
+.ins-field{display:flex;flex-direction:column;gap:var(--cds-gap-xs);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ins-input{font:inherit;font-size:var(--cds-font-size-body);color:var(--color-fg);background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-xs) var(--cds-pad-sm);min-width:0}
+.ins-set{margin:0;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-panel);padding:var(--cds-pad-md) var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-sm);min-width:0}
+.ins-legend{font-weight:var(--cds-font-weight-medium);padding:0 var(--cds-pad-xs)}
+.ins-check{display:flex;gap:var(--cds-gap-sm);align-items:flex-start;line-height:1.35}
+.ins-check input{margin-top:.2em;flex:none}
+.ins-rate{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center;justify-content:space-between}
+.ins-follow{display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
+.ins-follow[hidden]{display:none}
+.ins-foot{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:center}
+.ins-foot b{font-weight:var(--cds-font-weight-medium)}
+.ins-btn{font:inherit;font-weight:var(--cds-font-weight-medium);color:var(--color-bg);background:var(--color-fg);border:1px solid var(--color-fg);border-radius:var(--cds-radius);padding:var(--cds-pad-xs) var(--cds-pad-lg);cursor:pointer}
+.ins-btn:disabled{opacity:.4;cursor:not-allowed}
+.ins-saved{margin:0;color:var(--color-warn);font-weight:var(--cds-font-weight-medium)}
+.ins-notes{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ins-notes summary{cursor:pointer;color:var(--color-fg)}
+.ins-notes p{margin:var(--cds-gap-sm) 0 0;max-width:75ch}
+.ins-head>div{border-left:4px solid #b60003;padding-left:var(--cds-pad-md)}
+.ins-tab.on{background:#b60003;border-color:#b60003;color:#fff}
+.ins-card:has(>.ins-card-top>.ins-pill.ins-ok){box-shadow:inset 0 3px 0 var(--color-ok)}
+.ins-card:has(>.ins-card-top>.ins-pill.ins-warn){box-shadow:inset 0 3px 0 var(--color-warn)}
+.ins-card:has(>.ins-card-top>.ins-pill.ins-bad){box-shadow:inset 0 3px 0 var(--color-bad)}
+.ins-pill.ins-ok{background:color-mix(in srgb,var(--color-ok) 12%,transparent)}
+.ins-btn{background:#b60003;border-color:#b60003;color:#fff}
+.ins-set{padding:0;gap:0;overflow:hidden}
+.ins-legend{margin:0;padding:var(--cds-pad-sm) var(--cds-pad-lg);border-bottom:1px solid var(--color-border-line);border-left:4px solid #b60003;font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium)}
+.ins-set>.ins-check,.ins-set>.ins-rate,.ins-set>.ins-follow>.ins-check{padding:var(--cds-pad-sm) var(--cds-pad-lg);border-bottom:1px solid var(--color-border-line);align-items:center}
+.ins-set>.ins-check:last-child,.ins-set>.ins-rate:last-child,.ins-set>.ins-follow>.ins-check:last-child,.ins-set>.ins-check:has(+.ins-follow[hidden]){border-bottom:0}
+.ins-set>span{padding:var(--cds-pad-md) var(--cds-pad-lg) var(--cds-pad-xs);font-weight:var(--cds-font-weight-medium)}
+.ins-set>.ins-field,.ins-set>.ins-follow>.ins-field{padding:var(--cds-pad-sm) var(--cds-pad-lg) var(--cds-pad-md);color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.ins-set>.ins-follow{border-top:1px solid var(--color-border-line);gap:0}
+.ins-check{cursor:pointer}
+.ins-check input{accent-color:var(--color-ok);width:1.15rem;height:1.15rem;margin-top:0}
+.ins-check:has(input[type=checkbox]:checked){background:color-mix(in srgb,var(--color-ok) 10%,transparent)}
+.ins-form textarea.ins-input{width:100%;box-sizing:border-box;resize:vertical;font-weight:400}
+@media print{.ins-tabs,.ins-pick{display:none}.ins-sec+.ins-sec{break-before:page}}
+
+</style>
+</head>
+<body>
+<div id="dash-root">
+<div class='ins'>
+  <p class='ins-sample' id='sample-note'><b>Example data.</b> Every number on this page is made up to show the layout. None of it is a real result for anyone named, and the targets are placeholders.</p>
+
+  <header class='ins-head'>
+    <div>
+      <h1 class='ins-title' id='title'>Install Team Scorecard</h1>
+      <p class='ins-take' id='takeaway'><b class='dash-skeleton' data-draw='v' data-source='card' data-field='installer' data-row='0'>—</b> met <b class='dash-skeleton' data-draw='v' data-source='card' data-field='met' data-row='0'>—</b> of <b class='dash-skeleton' data-draw='v' data-source='card' data-field='targets' data-row='0'>—</b> targets. <span data-draw='v' data-source='card' data-field='window_label' data-row='0'>—</span>: <span data-draw='v' data-source='card' data-field='from_label' data-row='0'>—</span> to <span data-draw='v' data-source='card' data-field='to_label' data-row='0'>—</span>.</p>
+    </div>
+  </header>
+
+  <nav class='ins-tabs' id='tabs' role='tablist' aria-label='Views'>
+    <button class='ins-tab on' id='tab-mtd' data-tab='mtd' role='tab' aria-selected='true' type='button'>Month to Date</button>
+    <button class='ins-tab' id='tab-last30' data-tab='last30' role='tab' aria-selected='false' type='button'>Last 30 Days</button>
+    <button class='ins-tab' id='tab-compliance' data-tab='compliance' role='tab' aria-selected='false' type='button'>Job Compliance</button>
+    <button class='ins-tab' id='tab-checklist' data-tab='checklist' role='tab' aria-selected='false' type='button'>Job Checklist</button>
+    <button class='ins-tab' id='tab-qc' data-tab='qc' role='tab' aria-selected='false' type='button'>QC Inspection</button>
+    <button class='ins-tab' id='tab-insights' data-tab='insights' role='tab' aria-selected='false' type='button'>Insights</button>
+  </nav>
+
+  <section class='ins-sec' id='scorecard'>
+    <h2 class='ins-h2' id='kpi-heading'>Key KPIs <span data-draw='v' data-source='card' data-field='window_label' data-row='0'>—</span></h2>
+    <div class='ins-grid'>
+      <article class='ins-card' id='card-goback'>
+        <div class='ins-card-top'><h3 class='ins-h3'>Go-backs</h3><span class='ins-pill dash-skeleton' data-draw='pill' data-source='card' data-field='st_go_back' data-row='0'>—</span></div>
+        <p class='ins-big'><b class='dash-skeleton' data-draw='v' data-source='card' data-field='go_back_pct' data-row='0' data-fmt='pct'>—</b></p>
+        <p class='ins-sub'><span data-draw='v' data-source='card' data-field='go_backs' data-row='0'>—</span> of <span data-draw='v' data-source='card' data-field='installs' data-row='0'>—</span> installs needed a return visit.</p>
+        <p class='ins-target'>Target: <span data-draw='ref' data-ref='go_back'>—</span></p>
+      </article>
+      <article class='ins-card' id='card-onevisit'>
+        <div class='ins-card-top'><h3 class='ins-h3'>Finished in one visit</h3><span class='ins-pill dash-skeleton' data-draw='pill' data-source='card' data-field='st_one_visit' data-row='0'>—</span></div>
+        <p class='ins-big'><b class='dash-skeleton' data-draw='v' data-source='card' data-field='one_visit_pct' data-row='0' data-fmt='pct'>—</b></p>
+        <p class='ins-sub'><span data-draw='v' data-source='card' data-field='one_visit' data-row='0'>—</span> of <span data-draw='v' data-source='card' data-field='installs' data-row='0'>—</span> installs. Misses caused before the installer arrived: <span data-draw='v' data-source='card' data-field='upstream' data-row='0'>—</span> of <span data-draw='v' data-source='card' data-field='not_one_visit' data-row='0'>—</span>.</p>
+        <p class='ins-target'>Target: <span data-draw='ref' data-ref='one_visit'>—</span></p>
+      </article>
+      <article class='ins-card' id='card-arrival'>
+        <div class='ins-card-top'><h3 class='ins-h3'>First arrival</h3><span class='ins-pill dash-skeleton' data-draw='pill' data-source='card' data-field='st_arrival' data-row='0'>—</span></div>
+        <p class='ins-big'><b class='dash-skeleton' data-draw='v' data-source='card' data-field='arrive' data-row='0'>—</b></p>
+        <p class='ins-sub'>Typical first arrival against a start time of <span data-draw='ref' data-ref='start'>—</span>. Late on <span data-draw='v' data-source='card' data-field='late_days' data-row='0'>—</span> of <span data-draw='v' data-source='card' data-field='days_worked' data-row='0'>—</span> installer days.</p>
+        <p class='ins-target'>Target: <span data-draw='ref' data-ref='arrival'>—</span></p>
+      </article>
+      <article class='ins-card' id='card-process'>
+        <div class='ins-card-top'><h3 class='ins-h3'>Process compliance</h3><span class='ins-pill dash-skeleton' data-draw='pill' data-source='card' data-field='st_process' data-row='0'>—</span></div>
+        <p class='ins-big'><b class='dash-skeleton' data-draw='v' data-source='card' data-field='process_pct' data-row='0' data-fmt='pct'>—</b></p>
+        <p class='ins-sub'><span data-draw='v' data-source='card' data-field='items_passed' data-row='0'>—</span> of <span data-draw='v' data-source='card' data-field='items_total' data-row='0'>—</span> checklist and daily protocol items done.</p>
+        <p class='ins-target'>Target: <span data-draw='ref' data-ref='process'>—</span></p>
+      </article>
+      <article class='ins-card' id='card-qc'>
+        <div class='ins-card-top'><h3 class='ins-h3'>QC inspection score</h3><span class='ins-pill dash-skeleton' data-draw='pill' data-source='card' data-field='st_qc' data-row='0'>—</span></div>
+        <p class='ins-big'><b class='dash-skeleton' data-draw='v' data-source='card' data-field='qc_avg' data-row='0'>—</b> <small>out of 100</small></p>
+        <p class='ins-sub'><span data-draw='v' data-source='card' data-field='qc_n' data-row='0'>—</span> installs inspected. QC disagreed with the installer's checklist on <span data-draw='v' data-source='card' data-field='qc_mismatch' data-row='0'>—</span>.</p>
+        <p class='ins-target'>Target: <span data-draw='ref' data-ref='qc'>—</span></p>
+      </article>
+      <article class='ins-card' id='card-happy'>
+        <div class='ins-card-top'><h3 class='ins-h3'>Customer happiness</h3><span class='ins-pill dash-skeleton' data-draw='pill' data-source='card' data-field='st_happy' data-row='0'>—</span></div>
+        <p class='ins-big'><b class='dash-skeleton' data-draw='v' data-source='card' data-field='happy_avg' data-row='0' data-fmt='one'>—</b> <small>out of 5</small></p>
+        <p class='ins-sub'>Day 3 call, <span data-draw='v' data-source='card' data-field='happy_n' data-row='0'>—</span> customers reached. Reviews on <span data-draw='v' data-source='card' data-field='reviews' data-row='0'>—</span> of <span data-draw='v' data-source='card' data-field='installs' data-row='0'>—</span> installs.</p>
+        <p class='ins-target'>Target: <span data-draw='ref' data-ref='happy'>—</span></p>
+      </article>
+      <article class='ins-card' id='card-disputes'>
+        <div class='ins-card-top'><h3 class='ins-h3'>Disputes</h3><span class='ins-pill dash-skeleton' data-draw='pill' data-source='card' data-field='st_disputes' data-row='0'>—</span></div>
+        <p class='ins-big'><b class='dash-skeleton' data-draw='v' data-source='card' data-field='disputes' data-row='0'>—</b></p>
+        <p class='ins-sub'>Customer disputes on installs in this window.</p>
+        <p class='ins-target'>Target: <span data-draw='ref' data-ref='disputes'>—</span></p>
+      </article>
+      <article class='ins-card' id='card-perday'>
+        <div class='ins-card-top'><h3 class='ins-h3'>Installs per day worked</h3><span class='ins-pill'>Not graded</span></div>
+        <p class='ins-big'><b class='dash-skeleton' data-draw='v' data-source='card' data-field='per_day' data-row='0' data-fmt='one'>—</b></p>
+        <p class='ins-sub'><span data-draw='v' data-source='card' data-field='installs' data-row='0'>—</span> installs over <span data-draw='v' data-source='card' data-field='days_worked' data-row='0'>—</span> installer days. Second job taken on <span data-draw='v' data-source='card' data-field='second_taken' data-row='0'>—</span> of <span data-draw='v' data-source='card' data-field='second_eligible' data-row='0'>—</span> days it was required.</p>
+        <p class='ins-target'>Capacity figure. It reflects scheduling as much as the installer.</p>
+      </article>
+    </div>
+
+    <article class='ins-card' id='card-causes'>
+      <h3 class='ins-h3'>Why installs did not finish in one visit</h3>
+      <p class='ins-sub'>Each miss is tagged with who caused it, so the installer is not charged for a sales, ordering or warehouse miss.</p>
+      <div class='ins-wrap'>
+        <table class='ins-table' id='causes-table'>
+          <thead><tr><th>Cause</th><th>Who owns it</th><th class='n'>Installs</th><th aria-hidden='true'></th></tr></thead>
+          <tbody>
+            <tr><th scope='row'>Installer</th><td class='ins-muted'>Install team</td><td class='n'><span data-draw='v' data-source='card' data-field='c_installer' data-row='0'>—</span></td><td><span class='ins-track'><span class='ins-bar' data-draw='bar' data-field='c_installer'></span></span></td></tr>
+            <tr><th scope='row'>Wrong or damaged product</th><td class='ins-muted'>Product manager and warehouse</td><td class='n'><span data-draw='v' data-source='card' data-field='c_product' data-row='0'>—</span></td><td><span class='ins-track'><span class='ins-bar' data-draw='bar' data-field='c_product'></span></span></td></tr>
+            <tr><th scope='row'>Missing parts</th><td class='ins-muted'>Warehouse</td><td class='n'><span data-draw='v' data-source='card' data-field='c_parts' data-row='0'>—</span></td><td><span class='ins-track'><span class='ins-bar' data-draw='bar' data-field='c_parts'></span></span></td></tr>
+            <tr><th scope='row'>Measurement off</th><td class='ins-muted'>Salesman</td><td class='n'><span data-draw='v' data-source='card' data-field='c_measure' data-row='0'>—</span></td><td><span class='ins-track'><span class='ins-bar' data-draw='bar' data-field='c_measure'></span></span></td></tr>
+            <tr><th scope='row'>Customer</th><td class='ins-muted'>Nobody on the team</td><td class='n'><span data-draw='v' data-source='card' data-field='c_customer' data-row='0'>—</span></td><td><span class='ins-track'><span class='ins-bar' data-draw='bar' data-field='c_customer'></span></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class='ins-card' id='card-team'>
+      <h3 class='ins-h3'>All installers, same window</h3>
+      <p class='ins-sub'>Graded against the targets, not against each other. Three people is too few to rank. Individual scorecards: <a class='ins-link' id='link-armando' href='https://lnyol1357.github.io/tech-scorecards/gz6mtw7rlh.html'>Armando</a>, <a class='ins-link' id='link-christian' href='https://lnyol1357.github.io/tech-scorecards/67j9z65gzy.html'>Christian</a>, <a class='ins-link' id='link-richard' href='https://lnyol1357.github.io/tech-scorecards/pivx3ameji.html'>Richard</a>.</p>
+      <div class='ins-wrap'>
+        <table class='ins-table' id='team-table' data-source='team' data-row-key='installer'>
+          <thead><tr><th data-field='installer'>Installer</th><th class='n' data-field='installs'>Installs</th><th class='n' data-field='go_back_pct'>Go-backs</th><th class='n' data-field='one_visit_pct'>One visit</th><th class='n' data-field='arrive'>First arrival</th><th class='n' data-field='process_pct'>Process</th><th class='n' data-field='qc_avg'>QC</th><th class='n' data-field='happy_avg'>Happiness</th><th class='n' data-field='disputes'>Disputes</th></tr></thead>
+          <tbody data-draw='teamrows'></tbody>
+        </table>
+      </div>
+    </article>
+
+    <details class='ins-notes' id='notes'>
+      <summary>How each number is worked out</summary>
+      <p><b>Go-backs:</b> installs that needed a return visit, divided by installs completed. <b>Finished in one visit:</b> installs completed on the first trip, divided by installs started. <b>First arrival:</b> the median arrival at the first job across days worked. <b>Process compliance:</b> checklist and daily protocol items done, divided by items that applied. <b>QC inspection score:</b> the average of the inspector's ratings on installs he inspected. <b>Customer happiness:</b> the average answer on the Day 3 call. <b>Disputes:</b> a count.</p>
+      <p>Windows are complete days ending with the last day in the data. Month to date starts on the first of that month. Last 30 days is that day and the 29 before it.</p>
+    </details>
+  </section>
+
+  <section class='ins-sec' id='compliance' hidden>
+    <div>
+      <h2 class='ins-h2' id='compliance-heading'>Job compliance <span>Last 30 days</span></h2>
+      <p class='ins-lede'><b data-draw='v' data-source='last30' data-field='installer' data-row='0'>—</b> did <b data-draw='v' data-source='last30' data-field='job_p' data-row='0'>—</b> of <b data-draw='v' data-source='last30' data-field='job_t' data-row='0'>—</b> per-job items and <b data-draw='v' data-source='last30' data-field='day_p' data-row='0'>—</b> of <b data-draw='v' data-source='last30' data-field='day_t' data-row='0'>—</b> daily items from <span data-draw='v' data-source='last30' data-field='from_label' data-row='0'>—</span> to <span data-draw='v' data-source='last30' data-field='to_label' data-row='0'>—</span>. Each item is checked against a record, not against the installer's word.</p>
+    </div>
+
+    <article class='ins-card' id='card-daily'>
+      <h3 class='ins-h3'>Daily protocol, counted in installer days</h3>
+      <div class='ins-wrap'>
+        <table class='ins-table' id='daily-table'>
+          <thead><tr><th>Item</th><th>Checked against</th><th class='n'>Done</th><th class='n'>Rate</th></tr></thead>
+          <tbody>
+            <tr><th scope='row'>Left the warehouse by <span data-draw='ref' data-ref='depart'>—</span></th><td class='ins-muted'>Truck GPS</td><td class='n'><span data-draw='v' data-source='last30' data-field='left_p' data-row='0'>—</span> of <span data-draw='v' data-source='last30' data-field='left_t' data-row='0'>—</span> days</td><td class='n'><b data-draw='v' data-source='last30' data-field='left_pct' data-row='0' data-fmt='pct' data-tone='process'>—</b></td></tr>
+            <tr><th scope='row'>Arrived at the first job by <span data-draw='ref' data-ref='start'>—</span></th><td class='ins-muted'>ServiceTitan arrival time</td><td class='n'><span data-draw='v' data-source='last30' data-field='ontime_p' data-row='0'>—</span> of <span data-draw='v' data-source='last30' data-field='ontime_t' data-row='0'>—</span> days</td><td class='n'><b data-draw='v' data-source='last30' data-field='ontime_pct' data-row='0' data-fmt='pct' data-tone='process'>—</b></td></tr>
+            <tr><th scope='row'>Truck inventory verified</th><td class='ins-muted'>Morning load sign-off</td><td class='n'><span data-draw='v' data-source='last30' data-field='truck_p' data-row='0'>—</span> of <span data-draw='v' data-source='last30' data-field='truck_t' data-row='0'>—</span> days</td><td class='n'><b data-draw='v' data-source='last30' data-field='truck_pct' data-row='0' data-fmt='pct' data-tone='process'>—</b></td></tr>
+            <tr><th scope='row'>Second job taken when delivery was confirmed by <span data-draw='ref' data-ref='noon'>—</span></th><td class='ins-muted'>Dispatch log</td><td class='n'><span data-draw='v' data-source='last30' data-field='second_p' data-row='0'>—</span> of <span data-draw='v' data-source='last30' data-field='second_t' data-row='0'>—</span> days</td><td class='n'><b data-draw='v' data-source='last30' data-field='second_pct' data-row='0' data-fmt='pct' data-tone='process'>—</b></td></tr>
+            <tr><th scope='row'>Back at the warehouse and loaded when done by <span data-draw='ref' data-ref='cutoff'>—</span></th><td class='ins-muted'>Truck GPS and warehouse sign-off</td><td class='n'><span data-draw='v' data-source='last30' data-field='returned_p' data-row='0'>—</span> of <span data-draw='v' data-source='last30' data-field='returned_t' data-row='0'>—</span> days</td><td class='n'><b data-draw='v' data-source='last30' data-field='returned_pct' data-row='0' data-fmt='pct' data-tone='process'>—</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class='ins-card' id='card-jobitems'>
+      <h3 class='ins-h3'>Per-job items</h3>
+      <div class='ins-wrap'>
+        <table class='ins-table' id='jobitems-table'>
+          <thead><tr><th>Item</th><th>Checked against</th><th class='n'>Done</th><th class='n'>Rate</th></tr></thead>
+          <tbody>
+            <tr><th scope='row'>Pre-install checklist sent before tear-down</th><td class='ins-muted'>Form time against job start</td><td class='n'><span data-draw='v' data-source='last30' data-field='pre_form_p' data-row='0'>—</span> of <span data-draw='v' data-source='last30' data-field='pre_form_t' data-row='0'>—</span> jobs</td><td class='n'><b data-draw='v' data-source='last30' data-field='pre_form_pct' data-row='0' data-fmt='pct' data-tone='process'>—</b></td></tr>
+            <tr><th scope='row'>Post-install checklist sent before leaving</th><td class='ins-muted'>Form time against job close</td><td class='n'><span data-draw='v' data-source='last30' data-field='post_form_p' data-row='0'>—</span> of <span data-draw='v' data-source='last30' data-field='post_form_t' data-row='0'>—</span> jobs</td><td class='n'><b data-draw='v' data-source='last30' data-field='post_form_pct' data-row='0' data-fmt='pct' data-tone='process'>—</b></td></tr>
+            <tr><th scope='row'>Before photos</th><td class='ins-muted'>Photos on the job</td><td class='n'><span data-draw='v' data-source='last30' data-field='before_photos_p' data-row='0'>—</span> of <span data-draw='v' data-source='last30' data-field='before_photos_t' data-row='0'>—</span> jobs</td><td class='n'><b data-draw='v' data-source='last30' data-field='before_photos_pct' data-row='0' data-fmt='pct' data-tone='process'>—</b></td></tr>
+            <tr><th scope='row'>After photos</th><td class='ins-muted'>Photos on the job</td><td class='n'><span data-draw='v' data-source='last30' data-field='after_photos_p' data-row='0'>—</span> of <span data-draw='v' data-source='last30' data-field='after_photos_t' data-row='0'>—</span> jobs</td><td class='n'><b data-draw='v' data-source='last30' data-field='after_photos_pct' data-row='0' data-fmt='pct' data-tone='process'>—</b></td></tr>
+            <tr><th scope='row'>Walk-through video</th><td class='ins-muted'>Video on the job</td><td class='n'><span data-draw='v' data-source='last30' data-field='video_p' data-row='0'>—</span> of <span data-draw='v' data-source='last30' data-field='video_t' data-row='0'>—</span> jobs</td><td class='n'><b data-draw='v' data-source='last30' data-field='video_pct' data-row='0' data-fmt='pct' data-tone='process'>—</b></td></tr>
+            <tr><th scope='row'>Homeowner handoff: opener shown, safety reviewed, warranty given</th><td class='ins-muted'>Post-install checklist, confirmed on the Day 3 call</td><td class='n'><span data-draw='v' data-source='last30' data-field='handoff_p' data-row='0'>—</span> of <span data-draw='v' data-source='last30' data-field='handoff_t' data-row='0'>—</span> jobs</td><td class='n'><b data-draw='v' data-source='last30' data-field='handoff_pct' data-row='0' data-fmt='pct' data-tone='process'>—</b></td></tr>
+            <tr><th scope='row'>Issue called in to the office and logged, when one was found</th><td class='ins-muted'>Job notes and office call log</td><td class='n'><span data-draw='v' data-source='last30' data-field='issue_logged_p' data-row='0'>—</span> of <span data-draw='v' data-source='last30' data-field='issue_logged_t' data-row='0'>—</span> jobs</td><td class='n'><b data-draw='v' data-source='last30' data-field='issue_logged_pct' data-row='0' data-fmt='pct' data-tone='process'>—</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class='ins-card' id='card-matrix'>
+      <h3 class='ins-h3'>By installer</h3>
+      <p class='ins-sub'>How often each item was done when it applied, last 30 days. The first five are daily items, the rest are per job.</p>
+      <div class='ins-wrap'>
+        <table class='ins-table' id='matrix-table' data-source='team30' data-row-key='installer'>
+          <thead><tr><th data-field='installer'>Installer</th><th class='n' data-field='left_pct'>Left on time</th><th class='n' data-field='ontime_pct'>Arrived on time</th><th class='n' data-field='truck_pct'>Truck</th><th class='n' data-field='second_pct'>Second job</th><th class='n' data-field='returned_pct'>Back and loaded</th><th class='n' data-field='pre_form_pct'>Pre</th><th class='n' data-field='post_form_pct'>Post</th><th class='n' data-field='before_photos_pct'>Before</th><th class='n' data-field='after_photos_pct'>After</th><th class='n' data-field='video_pct'>Video</th><th class='n' data-field='handoff_pct'>Handoff</th><th class='n' data-field='issue_logged_pct'>Issue</th></tr></thead>
+          <tbody data-draw='matrixrows'></tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class='ins-card' id='card-jobs'>
+      <h3 class='ins-h3'>Job by job</h3>
+      <p class='ins-sub'>Newest first. QC columns are filled only on installs the inspector visited. 'Differs' means QC found something the installer's checklist reported as done.</p>
+      <div class='ins-wrap'>
+        <table class='ins-table' id='jobs-table' data-source='jobs' data-row-key='job_id'>
+          <thead><tr><th data-field='date'>Date</th><th data-field='installer'>Installer</th><th class='n' data-field='job_id'>Job</th><th data-field='job_type'>Type</th><th class='c' data-field='pre_form'>Pre</th><th class='c' data-field='post_form'>Post</th><th class='c' data-field='before_photos'>Before</th><th class='c' data-field='after_photos'>After</th><th class='c' data-field='video'>Video</th><th class='c' data-field='handoff'>Handoff</th><th class='c' data-field='issue_logged'>Issue</th><th class='n' data-field='qc_score'>QC</th><th class='c' data-field='qc_mismatch'>QC vs checklist</th></tr></thead>
+          <tbody data-draw='jobrows'></tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <section class='ins-sec' id='checklist' hidden>
+    <div>
+      <h2 class='ins-h2' id='checklist-heading'>Job checklist</h2>
+      <p class='ins-lede'>What the installer fills out on his phone at every job, taken from the Installation System SOP. This is a preview of the fields. It does not save anything yet.</p>
+    </div>
+    <form class='ins-form' id='jobform'>
+      <div class='ins-row'>
+        <label class='ins-field' for='jf-job'>Job number<input class='ins-input' id='jf-job' name='jobnumber' type='text' inputmode='numeric' autocomplete='off'></label>
+        <label class='ins-field' for='jf-who'>Installer<select class='dash-select' id='jf-who' name='installer'><option>Armando</option><option>Christian</option><option>Richard</option></select></label>
+      </div>
+      <div class='ins-set' role='group' id='jf-pre'>
+        <h3 class='ins-legend'>Before tear-down</h3>
+        <label class='ins-check' for='jf-1'><input type='checkbox' id='jf-1' data-req> Opening measured: width, height and headroom match the order</label>
+        <label class='ins-check' for='jf-2'><input type='checkbox' id='jf-2' data-req> Site checked for existing damage, obstructions and structural issues</label>
+        <label class='ins-check' for='jf-3'><input type='checkbox' id='jf-3' data-req> Work area clear and safe to begin</label>
+        <label class='ins-check' for='jf-4'><input type='checkbox' id='jf-4' data-req> Correct door and parts delivered</label>
+        <label class='ins-check' for='jf-5'><input type='checkbox' id='jf-5' data-req> All track, springs and hardware on site</label>
+        <label class='ins-check' for='jf-6'><input type='checkbox' id='jf-6' data-req> Nothing missing, or missing parts resolved before tear-down</label>
+        <label class='ins-check' for='jf-7'><input type='checkbox' id='jf-7' data-req> Before photos taken of the whole work area</label>
+      </div>
+      <div class='ins-set' role='group' id='jf-post'>
+        <h3 class='ins-legend'>Before leaving</h3>
+        <label class='ins-check' for='jf-8'><input type='checkbox' id='jf-8' data-req> Door balanced</label>
+        <label class='ins-check' for='jf-9'><input type='checkbox' id='jf-9' data-req> Opener works</label>
+        <label class='ins-check' for='jf-10'><input type='checkbox' id='jf-10' data-req> Safety sensors work</label>
+        <label class='ins-check' for='jf-11'><input type='checkbox' id='jf-11' data-req> Paint checked</label>
+        <label class='ins-check' for='jf-12'><input type='checkbox' id='jf-12' data-req> Blemishes and defects fixed</label>
+        <label class='ins-check' for='jf-13'><input type='checkbox' id='jf-13' data-req> Job site clean and free of debris</label>
+        <label class='ins-check' for='jf-14'><input type='checkbox' id='jf-14' data-req> After photos taken of the whole work area</label>
+        <label class='ins-check' for='jf-15'><input type='checkbox' id='jf-15' data-req> Full walk-through video recorded</label>
+      </div>
+      <div class='ins-set' role='group' id='jf-handoff'>
+        <h3 class='ins-legend'>Homeowner handoff</h3>
+        <label class='ins-check' for='jf-16'><input type='checkbox' id='jf-16' data-req> Opener operation shown to the homeowner</label>
+        <label class='ins-check' for='jf-17'><input type='checkbox' id='jf-17' data-req> Safety features reviewed</label>
+        <label class='ins-check' for='jf-18'><input type='checkbox' id='jf-18' data-req> Warranty information handed over</label>
+      </div>
+      <div class='ins-set' role='group' id='jf-issues'>
+        <h3 class='ins-legend'>Issues</h3>
+        <span>Any damage, stucco or visible issue on this job?</span>
+        <label class='ins-check' for='jf-issue-no'><input type='radio' id='jf-issue-no' name='jfissue' value='no' checked> No</label>
+        <label class='ins-check' for='jf-issue-yes'><input type='radio' id='jf-issue-yes' name='jfissue' value='yes'> Yes</label>
+        <label class='ins-field' for='jf-issue-text'>Give Details<textarea class='ins-input' id='jf-issue-text' name='issuetext' rows='3'></textarea></label>
+        <div class='ins-follow' data-when='jfissue' hidden>
+          <label class='ins-check' for='jf-issue-office'><input type='checkbox' id='jf-issue-office'> Office called before leaving</label>
+          <label class='ins-check' for='jf-issue-owner'><input type='checkbox' id='jf-issue-owner'> Homeowner told, including any delay in fixing it</label>
+        </div>
+      </div>
+      <div class='ins-foot'>
+        <span><b data-draw='prog' data-form='jobform'>—</b> required items done</span>
+        <button class='ins-btn' id='jf-submit' type='submit' data-gate disabled>Submit checklist</button>
+        <p class='ins-saved' hidden>Preview only. Nothing was saved.</p>
+      </div>
+    </form>
+  </section>
+
+  <section class='ins-sec' id='qc' hidden>
+    <div>
+      <h2 class='ins-h2' id='qc-heading'>QC inspection</h2>
+      <p class='ins-lede'>What the quality control inspector fills out on a visit. Each item is rated 1 to 5 and the total feeds the QC card. He answers the last question against the installer's own checklist for that job. This is a preview of the fields. It does not save anything yet.</p>
+    </div>
+    <form class='ins-form' id='qcform'>
+      <div class='ins-row'>
+        <label class='ins-field' for='qc-job'>Job number<input class='ins-input' id='qc-job' name='jobnumber' type='text' inputmode='numeric' autocomplete='off'></label>
+        <label class='ins-field' for='qc-who'>Installer<select class='dash-select' id='qc-who' name='installer'><option>Armando</option><option>Christian</option><option>Richard</option></select></label>
+        <label class='ins-field' for='qc-date'>Inspection date<input class='ins-input' id='qc-date' name='inspected' type='date'></label>
+      </div>
+      <div class='ins-set' role='group' id='qc-ratings'>
+        <h3 class='ins-legend'>Ratings</h3>
+        <label class='ins-rate' for='qc-1'>Door balance and travel<select class='dash-select' id='qc-1' data-rate><option value=''>Rate</option><option value='5'>5 Excellent</option><option value='4'>4 Good</option><option value='3'>3 Acceptable</option><option value='2'>2 Needs work</option><option value='1'>1 Fail</option></select></label>
+        <label class='ins-rate' for='qc-2'>Opener function and safety sensors<select class='dash-select' id='qc-2' data-rate><option value=''>Rate</option><option value='5'>5 Excellent</option><option value='4'>4 Good</option><option value='3'>3 Acceptable</option><option value='2'>2 Needs work</option><option value='1'>1 Fail</option></select></label>
+        <label class='ins-rate' for='qc-3'>Track, springs and hardware aligned and fastened<select class='dash-select' id='qc-3' data-rate><option value=''>Rate</option><option value='5'>5 Excellent</option><option value='4'>4 Good</option><option value='3'>3 Acceptable</option><option value='2'>2 Needs work</option><option value='1'>1 Fail</option></select></label>
+        <label class='ins-rate' for='qc-4'>Weather seal and trim<select class='dash-select' id='qc-4' data-rate><option value=''>Rate</option><option value='5'>5 Excellent</option><option value='4'>4 Good</option><option value='3'>3 Acceptable</option><option value='2'>2 Needs work</option><option value='1'>1 Fail</option></select></label>
+        <label class='ins-rate' for='qc-5'>Paint and finish, no blemishes<select class='dash-select' id='qc-5' data-rate><option value=''>Rate</option><option value='5'>5 Excellent</option><option value='4'>4 Good</option><option value='3'>3 Acceptable</option><option value='2'>2 Needs work</option><option value='1'>1 Fail</option></select></label>
+        <label class='ins-rate' for='qc-6'>Job site left clean<select class='dash-select' id='qc-6' data-rate><option value=''>Rate</option><option value='5'>5 Excellent</option><option value='4'>4 Good</option><option value='3'>3 Acceptable</option><option value='2'>2 Needs work</option><option value='1'>1 Fail</option></select></label>
+        <label class='ins-rate' for='qc-7'>Photos and video meet the standard<select class='dash-select' id='qc-7' data-rate><option value=''>Rate</option><option value='5'>5 Excellent</option><option value='4'>4 Good</option><option value='3'>3 Acceptable</option><option value='2'>2 Needs work</option><option value='1'>1 Fail</option></select></label>
+        <label class='ins-rate' for='qc-8'>Homeowner handoff, confirmed with the homeowner<select class='dash-select' id='qc-8' data-rate><option value=''>Rate</option><option value='5'>5 Excellent</option><option value='4'>4 Good</option><option value='3'>3 Acceptable</option><option value='2'>2 Needs work</option><option value='1'>1 Fail</option></select></label>
+      </div>
+      <div class='ins-set' role='group' id='qc-mismatch'>
+        <h3 class='ins-legend'>Against the installer's checklist</h3>
+        <span>Did anything differ from what the installer's checklist reported?</span>
+        <label class='ins-check' for='qc-diff-no'><input type='radio' id='qc-diff-no' name='qcdiff' value='no' checked> No</label>
+        <label class='ins-check' for='qc-diff-yes'><input type='radio' id='qc-diff-yes' name='qcdiff' value='yes'> Yes</label>
+        <div class='ins-follow' data-when='qcdiff' hidden>
+          <label class='ins-field' for='qc-diff-text'>What differed?<textarea class='ins-input' id='qc-diff-text' name='difftext' rows='3'></textarea></label>
+        </div>
+      </div>
+      <div class='ins-foot'>
+        <span>Score: <b data-draw='qcscore'>—</b></span>
+        <button class='ins-btn' id='qc-submit' type='submit'>Submit inspection</button>
+        <p class='ins-saved' hidden>Preview only. Nothing was saved.</p>
+      </div>
+    </form>
+  </section>
+
+  <section class='ins-sec' id='insights' hidden>
+    <div>
+      <h2 class='ins-h2' id='insights-heading'>Insights <span>Last 30 days</span></h2>
+      <p class='ins-lede'>Read from the last 30 days for the whole install team. The live version adds a written weekly read here, as on the tech scorecards.</p>
+    </div>
+    <div class='ins-grid'>
+      <article class='ins-card' id='ins-gap'>
+        <h3 class='ins-h3'>Biggest process gap</h3>
+        <p class='ins-big'><b data-draw='v' data-source='last30' data-field='worst_pct' data-row='0' data-fmt='pct'>—</b></p>
+        <p class='ins-sub'><b data-draw='v' data-source='last30' data-field='worst_item' data-row='0'>—</b> is the item done least often when it applied. Every other item is at or above that rate.</p>
+      </article>
+      <article class='ins-card' id='ins-upstream'>
+        <h3 class='ins-h3'>Where the misses come from</h3>
+        <p class='ins-big'><b data-draw='v' data-source='last30' data-field='upstream' data-row='0'>—</b> <small>of <span data-draw='v' data-source='last30' data-field='not_one_visit' data-row='0'>—</span></small></p>
+        <p class='ins-sub'>Installs that did not finish in one visit because of product, parts or measurements. Those are fixed before the installer arrives, not by him.</p>
+      </article>
+      <article class='ins-card' id='ins-qc'>
+        <h3 class='ins-h3'>Checklist against QC</h3>
+        <p class='ins-big'><b data-draw='v' data-source='last30' data-field='qc_mismatch' data-row='0'>—</b> <small>of <span data-draw='v' data-source='last30' data-field='qc_n' data-row='0'>—</span></small></p>
+        <p class='ins-sub'>Inspected installs where QC found something the installer's checklist reported as done. This is the number that says whether the checklist can be trusted.</p>
+      </article>
+      <article class='ins-card' id='ins-mornings'>
+        <h3 class='ins-h3'>Mornings</h3>
+        <p class='ins-big'><b data-draw='v' data-source='last30' data-field='arrive' data-row='0'>—</b></p>
+        <p class='ins-sub'>Typical first arrival. Late on <span data-draw='v' data-source='last30' data-field='late_days' data-row='0'>—</span> installer days.</p>
+      </article>
+      <article class='ins-card' id='ins-second'>
+        <h3 class='ins-h3'>Second jobs</h3>
+        <p class='ins-big'><b data-draw='v' data-source='last30' data-field='second_taken' data-row='0'>—</b> <small>of <span data-draw='v' data-source='last30' data-field='second_eligible' data-row='0'>—</span></small></p>
+        <p class='ins-sub'>Days a second job was taken, out of days one was required because delivery was confirmed by <span data-draw='ref' data-ref='noon'>—</span>.</p>
+      </article>
+      <article class='ins-card' id='ins-customers'>
+        <h3 class='ins-h3'>Customers</h3>
+        <p class='ins-big'><b data-draw='v' data-source='last30' data-field='happy_avg' data-row='0' data-fmt='one'>—</b> <small>out of 5</small></p>
+        <p class='ins-sub'>Day 3 calls with <span data-draw='v' data-source='last30' data-field='happy_n' data-row='0'>—</span> customers, with <span data-draw='v' data-source='last30' data-field='reviews' data-row='0'>—</span> reviews and <span data-draw='v' data-source='last30' data-field='disputes' data-row='0'>—</span> disputes.</p>
+      </article>
+    </div>
+  </section>
+</div>
+</div>
+<script type="text/plain" id="data-jobs">
+job_id,date,installer,job_type,one_visit,miss_cause,go_back,dispute,pre_form,post_form,before_photos,after_photos,video,handoff,issue_found,issue_logged,qc_score,qc_mismatch,happy,review
+48128,2026-11-16,Armando,Section Replacement,1,,0,0,1,1,1,1,1,1,0,,,,5,0
+48137,2026-11-16,Armando,Section Replacement,1,,0,0,1,1,1,1,1,1,0,,,,5,0
+48149,2026-11-17,Armando,Door Install,1,,0,0,1,1,1,1,1,1,0,,,,4,0
+48157,2026-11-18,Armando,Door + Opener Install,1,,0,0,1,1,1,1,1,1,1,1,,,5,0
+48164,2026-11-19,Armando,Door Install,1,,0,0,1,1,1,1,1,1,0,,,,5,0
+48178,2026-11-20,Armando,Door + Opener Install,0,Installer,0,0,1,1,1,1,1,1,1,1,,,,0
+48194,2026-11-21,Armando,Section Replacement,1,,0,0,1,1,1,1,0,1,0,,96,1,4,0
+48202,2026-11-21,Armando,Door Install,1,,0,0,1,1,1,1,1,1,0,,95,0,5,0
+48205,2026-11-23,Armando,Door Install,1,,0,0,1,1,1,1,0,0,0,,,,4,0
+48218,2026-11-24,Armando,Door Install,1,,0,0,1,1,1,1,1,1,0,,89,0,5,0
+48230,2026-11-25,Armando,Door Install,1,,0,0,1,1,1,1,1,1,0,,,,,0
+48234,2026-11-27,Armando,Special Order Door Install,1,,0,0,1,1,1,1,1,1,1,1,,,4,0
+48237,2026-11-28,Armando,Door + Opener Install,1,,0,0,1,1,0,1,1,1,0,,,,5,1
+48240,2026-11-30,Armando,Special Order Door Install,1,,0,0,1,1,1,1,1,1,0,,91,0,5,0
+48250,2026-12-01,Armando,Door + Opener Install,1,,0,0,1,1,1,1,1,1,0,,,,,0
+48261,2026-12-02,Armando,Door Install,1,,1,0,1,1,1,1,1,1,0,,96,0,,0
+48265,2026-12-03,Armando,Door Install,1,,0,0,1,1,1,1,1,1,0,,,,4,0
+48281,2026-12-03,Armando,Special Order Door Install,1,,0,0,1,1,1,1,1,1,0,,,,5,0
+48288,2026-12-05,Armando,Section Replacement,1,,0,0,1,1,1,1,0,1,0,,,,4,0
+48293,2026-12-07,Armando,Door Install,1,,0,0,1,1,1,1,1,1,1,1,,,,0
+48311,2026-12-08,Armando,Door Install,1,,0,0,1,1,1,1,1,1,0,,,,4,0
+48321,2026-12-09,Armando,Door Install,1,,0,0,1,1,1,1,0,1,1,1,,,4,1
+48330,2026-12-10,Armando,Section Replacement,1,,0,0,1,1,1,1,0,1,0,,,,4,0
+48339,2026-12-11,Armando,Door Install,0,Missing parts,0,0,1,1,1,1,0,1,0,,,,5,0
+48354,2026-12-12,Armando,Door Install,1,,0,0,1,1,1,1,1,0,0,,100,0,4,0
+48365,2026-12-12,Armando,Special Order Door Install,1,,0,0,1,1,1,1,1,1,1,1,,,4,0
+48370,2026-12-14,Armando,Special Order Door Install,1,,0,0,1,1,1,1,0,1,0,,,,5,0
+48388,2026-11-16,Christian,Door Install,1,,0,0,1,1,1,1,1,1,0,,95,0,,0
+48395,2026-11-17,Christian,Special Order Door Install,0,Wrong or damaged product,0,0,1,1,1,1,1,1,0,,,,,0
+48414,2026-11-18,Christian,Door Install,1,,1,0,1,1,1,1,1,1,1,1,98,0,5,0
+48425,2026-11-18,Christian,Door Install,1,,1,0,1,1,1,1,1,1,0,,,,5,1
+48428,2026-11-19,Christian,Door Install,1,,0,0,1,1,1,0,0,1,0,,,,,0
+48435,2026-11-19,Christian,Door Install,1,,0,0,1,1,1,1,1,1,0,,,,5,0
+48446,2026-11-20,Christian,Door + Opener Install,1,,0,0,1,1,1,1,1,1,0,,,,5,1
+48457,2026-11-21,Christian,Door Install,1,,0,0,1,1,0,1,1,1,0,,100,0,,0
+48464,2026-11-23,Christian,Special Order Door Install,1,,0,0,1,1,1,1,1,0,0,,,,5,0
+48473,2026-11-24,Christian,Door Install,1,,0,1,1,1,1,1,1,0,0,,,,4,0
+48481,2026-11-25,Christian,Door Install,1,,0,0,1,1,1,1,1,1,0,,,,4,0
+48487,2026-11-27,Christian,Door + Opener Install,1,,0,0,1,1,0,1,1,1,0,,,,4,0
+48505,2026-11-28,Christian,Door Install,1,,0,0,1,1,1,1,1,1,0,,86,0,5,0
+48524,2026-11-30,Christian,Door Install,0,Wrong or damaged product,0,0,1,1,1,1,1,0,0,,,,5,0
+48529,2026-11-30,Christian,Door Install,1,,0,0,1,1,1,1,1,1,0,,,,4,0
+48543,2026-12-01,Christian,Door Install,1,,0,0,1,1,0,1,1,1,0,,94,0,4,0
+48562,2026-12-01,Christian,Special Order Door Install,1,,0,0,1,1,1,1,1,1,0,,94,0,4,0
+48572,2026-12-02,Christian,Section Replacement,1,,0,0,1,1,1,1,1,1,0,,,,4,0
+48578,2026-12-02,Christian,Door Install,1,,0,0,1,1,1,0,1,1,0,,,,5,0
+48597,2026-12-03,Christian,Section Replacement,1,,0,0,1,1,1,1,1,1,0,,,,5,0
+48611,2026-12-04,Christian,Door Install,1,,0,0,1,1,1,1,1,1,0,,,,4,1
+48630,2026-12-05,Christian,Door + Opener Install,1,,0,0,1,1,0,1,1,1,0,,,,4,0
+48634,2026-12-07,Christian,Door Install,1,,0,0,1,1,1,1,1,1,0,,88,1,3,0
+48641,2026-12-08,Christian,Section Replacement,1,,0,0,1,1,1,1,1,1,0,,,,4,0
+48655,2026-12-08,Christian,Door Install,1,,0,0,1,1,1,1,1,1,0,,87,0,5,1
+48663,2026-12-09,Christian,Special Order Door Install,1,,0,0,1,1,1,1,0,1,0,,,,4,0
+48673,2026-12-10,Christian,Section Replacement,1,,0,0,1,1,1,0,1,1,1,1,90,0,4,0
+48678,2026-12-14,Christian,Section Replacement,0,Missing parts,0,0,1,1,1,1,1,1,0,,85,0,4,0
+48683,2026-11-16,Richard,Door Install,1,,0,0,1,1,1,1,1,1,1,0,92,1,,0
+48692,2026-11-16,Richard,Door Install,1,,0,0,1,0,1,1,1,1,0,,,,4,0
+48704,2026-11-17,Richard,Section Replacement,0,Measurement off,0,0,1,1,1,1,1,1,0,,88,0,5,0
+48713,2026-11-17,Richard,Door + Opener Install,0,Wrong or damaged product,0,0,1,1,1,1,1,1,0,,80,0,5,1
+48732,2026-11-18,Richard,Door + Opener Install,1,,0,0,1,1,1,1,1,1,0,,,,5,1
+48747,2026-11-18,Richard,Door Install,1,,0,0,1,1,1,1,1,1,0,,89,0,,0
+48752,2026-11-19,Richard,Door Install,0,Installer,1,0,1,1,1,1,1,1,1,0,,,4,1
+48760,2026-11-20,Richard,Door Install,1,,0,0,1,1,1,0,1,0,0,,,,,0
+48767,2026-11-20,Richard,Door Install,1,,0,0,1,1,1,1,1,1,0,,,,,0
+48771,2026-11-21,Richard,Door Install,1,,0,0,1,0,1,1,1,1,0,,90,1,4,1
+48781,2026-11-23,Richard,Door Install,1,,0,0,1,1,1,1,1,1,0,,98,0,4,0
+48794,2026-11-24,Richard,Door + Opener Install,1,,0,0,1,1,1,1,1,1,0,,,,,0
+48806,2026-11-25,Richard,Special Order Door Install,1,,0,0,1,1,1,1,1,1,0,,81,0,4,0
+48824,2026-11-27,Richard,Door + Opener Install,1,,0,0,1,1,1,1,1,1,0,,93,0,4,0
+48837,2026-11-28,Richard,Special Order Door Install,1,,0,0,1,1,1,0,1,1,0,,,,4,0
+48842,2026-11-30,Richard,Door + Opener Install,1,,0,0,1,1,1,1,0,1,1,0,,,5,0
+48854,2026-12-01,Richard,Door Install,1,,0,0,1,1,1,1,1,1,0,,,,,0
+48868,2026-12-01,Richard,Special Order Door Install,1,,0,0,1,1,1,1,1,1,0,,,,5,0
+48873,2026-12-02,Richard,Door Install,1,,0,0,1,1,1,1,1,1,0,,89,0,5,0
+48889,2026-12-03,Richard,Door Install,1,,0,0,1,1,1,1,1,1,0,,,,,0
+48894,2026-12-04,Richard,Door Install,1,,0,0,1,1,1,1,1,1,0,,84,0,4,0
+48905,2026-12-04,Richard,Special Order Door Install,1,,1,0,0,0,1,1,1,1,0,,,,5,0
+48914,2026-12-05,Richard,Special Order Door Install,1,,0,0,1,1,1,1,1,1,0,,86,1,,0
+48923,2026-12-07,Richard,Door + Opener Install,1,,0,0,1,1,1,1,1,1,0,,,,,0
+48928,2026-12-08,Richard,Door + Opener Install,1,,0,0,1,1,1,1,1,1,1,1,,,4,0
+48945,2026-12-08,Richard,Door Install,1,,0,0,1,1,1,1,1,1,0,,86,0,4,0
+48961,2026-12-09,Richard,Door Install,1,,0,0,1,1,1,1,1,1,0,,,,,0
+48972,2026-12-10,Richard,Special Order Door Install,1,,0,0,1,0,1,1,1,1,0,,94,1,5,1
+48976,2026-12-11,Richard,Door + Opener Install,1,,0,0,1,1,1,1,1,1,0,,,,4,0
+48987,2026-12-12,Richard,Door Install,1,,0,0,0,1,1,1,1,1,1,0,89,0,,0
+48996,2026-12-12,Richard,Door + Opener Install,1,,0,0,1,1,1,1,1,1,0,,,,5,0
+49001,2026-12-14,Richard,Door Install,1,,0,0,1,0,1,1,1,1,0,,,,4,1
+</script>
+<script type="text/plain" id="data-days">
+date,installer,depart_min,arrive_min,truck_verified,second_eligible,second_taken,done_by_2,returned_loaded,installs
+2026-11-16,Armando,480,518,1,1,1,,,2
+2026-11-17,Armando,471,501,1,0,,1,1,1
+2026-11-18,Armando,472,501,1,0,,1,1,1
+2026-11-19,Armando,473,503,1,0,,1,1,1
+2026-11-20,Armando,477,505,0,0,,0,,1
+2026-11-21,Armando,464,496,1,1,1,,,2
+2026-11-23,Armando,455,494,1,0,,0,,1
+2026-11-24,Armando,477,505,1,0,,0,,1
+2026-11-25,Armando,478,511,1,0,,0,,1
+2026-11-27,Armando,474,508,1,0,,0,,1
+2026-11-28,Armando,469,498,1,0,,0,,1
+2026-11-30,Armando,469,502,1,0,,1,1,1
+2026-12-01,Armando,477,514,1,0,,1,1,1
+2026-12-02,Armando,473,509,1,0,,0,,1
+2026-12-03,Armando,458,491,1,1,1,,,2
+2026-12-05,Armando,468,505,1,0,,1,1,1
+2026-12-07,Armando,484,513,1,0,,1,1,1
+2026-12-08,Armando,471,498,1,0,,1,1,1
+2026-12-09,Armando,469,507,1,0,,0,,1
+2026-12-10,Armando,467,504,1,0,,0,,1
+2026-12-11,Armando,475,502,1,0,,1,1,1
+2026-12-12,Armando,464,500,1,1,1,,,2
+2026-12-14,Armando,473,506,1,0,,1,1,1
+2026-11-16,Christian,486,520,1,0,,1,1,1
+2026-11-17,Christian,469,506,1,0,,0,,1
+2026-11-18,Christian,465,501,0,1,1,,,2
+2026-11-19,Christian,463,502,1,1,1,,,2
+2026-11-20,Christian,481,516,1,0,,0,,1
+2026-11-21,Christian,472,498,0,0,,1,1,1
+2026-11-23,Christian,474,502,1,0,,1,1,1
+2026-11-24,Christian,478,506,1,0,,1,1,1
+2026-11-25,Christian,491,518,1,0,,1,1,1
+2026-11-27,Christian,487,518,1,0,,1,1,1
+2026-11-28,Christian,474,506,1,0,,0,,1
+2026-11-30,Christian,460,497,1,1,1,,,2
+2026-12-01,Christian,470,501,1,1,1,,,2
+2026-12-02,Christian,459,497,1,1,1,,,2
+2026-12-03,Christian,472,505,1,0,,1,1,1
+2026-12-04,Christian,459,492,1,0,,0,,1
+2026-12-05,Christian,459,498,0,0,,1,1,1
+2026-12-07,Christian,481,508,1,0,,0,,1
+2026-12-08,Christian,461,501,1,1,1,,,2
+2026-12-09,Christian,475,510,1,0,,0,,1
+2026-12-10,Christian,471,498,1,0,,1,1,1
+2026-12-14,Christian,460,497,1,0,,1,1,1
+2026-11-16,Richard,467,497,1,1,1,,,2
+2026-11-17,Richard,467,507,1,1,1,,,2
+2026-11-18,Richard,465,504,1,1,1,,,2
+2026-11-19,Richard,465,498,1,0,,0,,1
+2026-11-20,Richard,467,501,1,1,1,,,2
+2026-11-21,Richard,474,502,1,0,,1,1,1
+2026-11-23,Richard,471,502,1,0,,0,,1
+2026-11-24,Richard,471,500,1,0,,0,,1
+2026-11-25,Richard,475,505,1,0,,1,1,1
+2026-11-27,Richard,464,498,1,0,,1,1,1
+2026-11-28,Richard,466,496,1,0,,1,0,1
+2026-11-30,Richard,470,502,1,0,,1,1,1
+2026-12-01,Richard,475,506,1,1,1,,,2
+2026-12-02,Richard,486,523,1,0,,1,1,1
+2026-12-03,Richard,477,504,1,0,,1,1,1
+2026-12-04,Richard,456,494,1,1,1,,,2
+2026-12-05,Richard,476,502,1,0,,0,,1
+2026-12-07,Richard,465,505,1,0,,0,,1
+2026-12-08,Richard,464,500,1,1,1,,,2
+2026-12-09,Richard,474,506,1,0,,1,1,1
+2026-12-10,Richard,470,498,1,0,,1,1,1
+2026-12-11,Richard,472,500,1,0,,0,,1
+2026-12-12,Richard,463,501,1,1,1,,,2
+2026-12-14,Richard,468,504,1,0,,1,1,1
+</script>
+<script>
+(function(){
+  function parse(t){var L=t.trim().split('\n'),k=L[0].split(',');return L.slice(1).map(function(l){var c=l.split(','),o={};k.forEach(function(x,i){o[x]=c[i]===''?null:c[i]});return o})}
+  var RAW={jobs:parse(document.getElementById('data-jobs').textContent),days:parse(document.getElementById('data-days').textContent)};
+  var params={installer:'Armando',window:'mtd'},calcs={},draws={},cache={};
+  function run(n){document.querySelectorAll('[data-draw="'+n+'"]').forEach(function(el){if(!el.closest('[hidden]')){try{draws[n](el)}catch(e){console.error(n,e)}}})}
+  function runAll(){cache={};Object.keys(draws).forEach(run)}
+  window.dash={params:function(){return params},setParams:function(p){Object.assign(params,p);runAll()},resetParams:function(){},
+    setLink:function(n){try{history.replaceState(null,'','#'+n)}catch(e){}setTimeout(runAll,0)},
+    calc:function(id,c){calcs[id]=c},
+    data:function(id){if(RAW[id])return{status:'ok',data:RAW[id]};if(calcs[id]){if(!(id in cache))cache[id]=calcs[id].fn.apply(null,calcs[id].inputs.map(function(i){return RAW[i]}));return{status:'ok',data:cache[id]}}return{status:'missing',data:[]}},
+    draw:function(n,fn){if(fn)draws[n]=fn;else run(n)},onData:function(fn){fn()},colors:[]};
+  window.__dashStart=runAll;
+})();
+</script>
+<script>
+/* Install scorecard prototype. Every number comes from the two sample files. */
+
+/* Times from the Installation System SOP (minutes after midnight). */
+const REF = {depart: 480, start: 510, noon: 720, cutoff: 840};
+
+/* Placeholder targets. Lenny sets the real ones. max = lower is better. */
+const TARGET = {
+  go_back: {good: 5, watch: 8, max: true, unit: '%'},
+  one_visit: {good: 90, watch: 85, unit: '%'},
+  arrival: {good: 0, watch: 10, max: true, unit: ' min'},
+  process: {good: 95, watch: 90, unit: '%'},
+  qc: {good: 90, watch: 85, unit: ''},
+  happy: {good: 4.5, watch: 4, unit: ''},
+  disputes: {good: 0, watch: 0, max: true, unit: ''}
+};
+const WHO = ['Armando', 'Christian', 'Richard'];
+const JOB_ITEMS = [
+  ['pre_form', 'Pre-install checklist'], ['post_form', 'Post-install checklist'],
+  ['before_photos', 'Before photos'], ['after_photos', 'After photos'],
+  ['video', 'Walk-through video'], ['handoff', 'Homeowner handoff'], ['issue_logged', 'Issue called in and logged']
+];
+const DAY_ITEMS = [
+  ['left', 'Left the warehouse on time'], ['ontime', 'Arrived on time'], ['truck', 'Truck inventory verified'],
+  ['second', 'Second job taken'], ['returned', 'Returned and loaded']
+];
+const CAUSE_KEY = {
+  'Installer': 'c_installer', 'Wrong or damaged product': 'c_product', 'Missing parts': 'c_parts',
+  'Measurement off': 'c_measure', 'Customer': 'c_customer'
+};
+const LABEL = {ok: 'On target', warn: 'Watch', bad: 'Off target', none: 'No data'};
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+const N = (v) => (v === '' || v == null ? null : Number(v));
+const pct = (a, b) => (b ? Math.round((100 * a) / b) : null);
+const clock = (m) => (m == null ? '—' : (((Math.floor(m / 60) + 11) % 12) + 1) + ':' + String(m % 60).padStart(2, '0') + (m < 720 ? ' AM' : ' PM'));
+const day = (iso) => (iso ? MON[Number(iso.slice(5, 7)) - 1] + ' ' + Number(iso.slice(8, 10)) : '—');
+function median(a) {
+  if (!a.length) return null;
+  const s = a.slice().sort((x, y) => x - y), h = s.length >> 1;
+  return Math.round(s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2);
+}
+function grade(key, v) {
+  if (v == null) return 'none';
+  const t = TARGET[key];
+  if (t.max) return v <= t.good ? 'ok' : v <= t.watch ? 'warn' : 'bad';
+  return v >= t.good ? 'ok' : v >= t.watch ? 'warn' : 'bad';
+}
+function range(days, which) {
+  let to = '';
+  for (const d of days) if (d.date > to) to = d.date;
+  if (!to) return null;
+  let from = to.slice(0, 8) + '01';
+  if (which === '30') {
+    const t = new Date(to + 'T00:00:00Z');
+    t.setUTCDate(t.getUTCDate() - 29);
+    from = t.toISOString().slice(0, 10);
+  }
+  return {from, to};
+}
+/* One day's protocol results: null where the rule did not apply that day. */
+function dayChecks(d) {
+  return {
+    left: N(d.depart_min) <= REF.depart ? 1 : 0,
+    ontime: N(d.arrive_min) <= REF.start ? 1 : 0,
+    truck: N(d.truck_verified),
+    second: N(d.second_eligible) === 1 ? N(d.second_taken) : null,
+    returned: N(d.done_by_2) === 1 ? N(d.returned_loaded) : null
+  };
+}
+function tally(jobs, days) {
+  const out = {};
+  for (const [k] of JOB_ITEMS) out[k] = {p: 0, t: 0};
+  for (const [k] of DAY_ITEMS) out[k] = {p: 0, t: 0};
+  for (const j of jobs) for (const [k] of JOB_ITEMS) { const v = N(j[k]); if (v != null) { out[k].t++; out[k].p += v; } }
+  for (const d of days) { const c = dayChecks(d); for (const [k] of DAY_ITEMS) if (c[k] != null) { out[k].t++; out[k].p += c[k]; } }
+  return out;
+}
+function summarize(jobs, days, who, r, label) {
+  const J = jobs.filter((j) => (!who || j.installer === who) && j.date >= r.from && j.date <= r.to);
+  const D = days.filter((d) => (!who || d.installer === who) && d.date >= r.from && d.date <= r.to);
+  const sum = (rows, f) => rows.reduce((s, x) => s + (N(x[f]) === 1 ? 1 : 0), 0);
+  const n = J.length, row = {installer: who || 'The install team', window_label: label, from_label: day(r.from), to_label: day(r.to) + ', ' + r.to.slice(0, 4)};
+  row.installs = n; row.days_worked = D.length;
+  row.go_backs = sum(J, 'go_back'); row.go_back_pct = pct(row.go_backs, n);
+  row.one_visit = sum(J, 'one_visit'); row.one_visit_pct = pct(row.one_visit, n); row.not_one_visit = n - row.one_visit;
+  for (const k of Object.values(CAUSE_KEY)) row[k] = 0;
+  for (const j of J) if (N(j.one_visit) === 0 && CAUSE_KEY[j.miss_cause]) row[CAUSE_KEY[j.miss_cause]]++;
+  row.upstream = row.c_product + row.c_parts + row.c_measure;
+  const med = median(D.map((d) => N(d.arrive_min)));
+  row.arrive = clock(med); row.arrive_vs = med == null ? null : med - REF.start;
+  const late = D.filter((d) => N(d.arrive_min) > REF.start);
+  row.late_days = late.length; row.late_dates = late.map((d) => day(d.date)).join(', ') || 'none';
+  const t = tally(J, D);
+  let p = 0, tot = 0, jp = 0, jt = 0, dp = 0, dt = 0;
+  for (const [k] of JOB_ITEMS) { jp += t[k].p; jt += t[k].t; }
+  for (const [k] of DAY_ITEMS) { dp += t[k].p; dt += t[k].t; }
+  p = jp + dp; tot = jt + dt;
+  row.items_passed = p; row.items_total = tot; row.process_pct = pct(p, tot);
+  row.job_p = jp; row.job_t = jt; row.job_pct = pct(jp, jt); row.day_p = dp; row.day_t = dt; row.day_pct = pct(dp, dt);
+  let worst = null;
+  for (const [k, name] of JOB_ITEMS.concat(DAY_ITEMS)) {
+    row[k + '_p'] = t[k].p; row[k + '_t'] = t[k].t; row[k + '_pct'] = pct(t[k].p, t[k].t);
+    if (t[k].t && (worst == null || row[k + '_pct'] < worst.v)) worst = {v: row[k + '_pct'], name};
+  }
+  row.worst_item = worst ? worst.name : '—'; row.worst_pct = worst ? worst.v : null;
+  const Q = J.filter((j) => N(j.qc_score) != null);
+  row.qc_n = Q.length; row.qc_avg = Q.length ? Math.round(Q.reduce((s, j) => s + N(j.qc_score), 0) / Q.length) : null;
+  row.qc_mismatch = sum(Q, 'qc_mismatch');
+  const H = J.filter((j) => N(j.happy) != null);
+  row.happy_n = H.length; row.happy_avg = H.length ? Math.round((10 * H.reduce((s, j) => s + N(j.happy), 0)) / H.length) / 10 : null;
+  row.reviews = sum(J, 'review'); row.review_pct = pct(row.reviews, n);
+  row.disputes = sum(J, 'dispute');
+  row.per_day = D.length ? Math.round((10 * n) / D.length) / 10 : null;
+  row.second_eligible = t.second.t; row.second_taken = t.second.p;
+  const g = {
+    go_back: grade('go_back', row.go_back_pct), one_visit: grade('one_visit', row.one_visit_pct),
+    arrival: grade('arrival', row.arrive_vs), process: grade('process', row.process_pct),
+    qc: grade('qc', row.qc_avg), happy: grade('happy', row.happy_avg), disputes: grade('disputes', n ? row.disputes : null)
+  };
+  row.met = 0; row.targets = 0;
+  for (const k in g) { row['st_' + k] = LABEL[g[k]]; if (g[k] !== 'none') row.targets++; if (g[k] === 'ok') row.met++; }
+  return row;
+}
+if (typeof module !== 'undefined') module.exports = {summarize, range, grade, WHO, REF, TARGET, JOB_ITEMS, DAY_ITEMS};
+
+/* ---------- the page ---------- */
+if (typeof dash !== 'undefined') {
+  const who = () => null; /* team view: every installer together */
+  const win = () => (dash.params().window === '30' ? '30' : 'mtd');
+  const wlabel = (w) => (w === '30' ? 'Last 30 days' : 'Month to date');
+
+  dash.calc('card', {
+    title: 'Scorecard for the installer and window chosen',
+    description: 'Counts, rates and target status worked out from the sample jobs and days files.',
+    inputs: ['jobs', 'days'],
+    fn: (jobs, days) => { const r = range(days, win()); return r ? [summarize(jobs, days, who(), r, wlabel(win()))] : []; }
+  });
+  dash.calc('team', {
+    title: 'All installers, same window',
+    description: 'The same scorecard figures for each installer.',
+    inputs: ['jobs', 'days'],
+    fn: (jobs, days) => { const r = range(days, win()); return r ? WHO.map((w) => summarize(jobs, days, w, r, wlabel(win()))) : []; }
+  });
+  dash.calc('last30', {
+    title: 'Last 30 days for the installer chosen',
+    description: 'Checklist item results and the figures behind Insights, always on the last 30 days.',
+    inputs: ['jobs', 'days'],
+    fn: (jobs, days) => { const r = range(days, '30'); return r ? [summarize(jobs, days, who(), r, 'Last 30 days')] : []; }
+  });
+
+  dash.calc('team30', {
+    title: 'All installers, last 30 days',
+    description: 'Checklist and daily item rates for each installer over the last 30 days.',
+    inputs: ['jobs', 'days'],
+    fn: (jobs, days) => { const r = range(days, '30'); return r ? WHO.map((w) => summarize(jobs, days, w, r, 'Last 30 days')) : []; }
+  });
+
+  const fmt = (v, f) => {
+    if (v == null || v === '') return '—';
+    if (f === 'pct') return v + '%';
+    if (f === 'one') return Number(v).toFixed(1);
+    if (f === 'late') return v <= 0 ? Math.abs(v) + ' min early' : v + ' min late';
+    return String(v);
+  };
+  const tone = (label) => (label === LABEL.ok ? 'ok' : label === LABEL.warn ? 'warn' : label === LABEL.bad ? 'bad' : 'none');
+  const settle = (el, d) => { if (d.status !== 'loading') el.classList.remove('dash-skeleton'); };
+  const first = (id) => { const d = dash.data(id); return {d, row: d.status === 'ok' && d.data.length ? d.data[0] : null}; };
+
+  /* Any single value: data-source names the calc, data-field the column. */
+  dash.draw('v', (el) => {
+    const {d, row} = first(el.dataset.source);
+    el.textContent = row ? fmt(row[el.dataset.field], el.dataset.fmt) : '—';
+    if (el.dataset.tone) {
+      const g = row ? grade(el.dataset.tone, row[el.dataset.field]) : 'none';
+      el.className = g === 'warn' ? 'ins-t-warn' : g === 'bad' ? 'ins-t-bad' : '';
+    }
+    settle(el, d);
+  });
+  dash.draw('pill', (el) => {
+    const {d, row} = first(el.dataset.source);
+    const label = row ? row[el.dataset.field] : '—';
+    el.textContent = label;
+    el.className = 'ins-pill ins-' + tone(label);
+    settle(el, d);
+  });
+  dash.draw('bar', (el) => {
+    const {row} = first('card');
+    const max = row ? Math.max(1, row.c_installer, row.c_product, row.c_parts, row.c_measure, row.c_customer) : 1;
+    el.style.width = (row ? (100 * row[el.dataset.field]) / max : 0) + '%';
+  });
+  /* Fixed references: SOP times and the placeholder targets. */
+  dash.draw('ref', (el) => {
+    const k = el.dataset.ref;
+    if (REF[k] != null) { el.textContent = clock(REF[k]); return; }
+    const t = TARGET[k];
+    if (!t) return;
+    if (k === 'disputes') el.textContent = 'zero';
+    else if (k === 'arrival') el.textContent = 'by ' + clock(REF.start);
+    else el.textContent = t.good + t.unit + (t.max ? ' or less' : ' or more');
+  });
+
+  const td = (text, cls) => { const c = document.createElement('td'); c.textContent = text; if (cls) c.className = cls; return c; };
+  dash.draw('teamrows', (body) => {
+    const d = dash.data('team');
+    body.replaceChildren();
+    if (d.status !== 'ok') return;
+    for (const r of d.data) {
+      const tr = document.createElement('tr');
+      tr.dataset.key = r.installer;
+      if (r.installer === who()) tr.className = 'ins-me';
+      const th = document.createElement('th'); th.scope = 'row'; th.textContent = r.installer;
+      tr.append(th, td(fmt(r.installs), 'n'), td(fmt(r.go_back_pct, 'pct'), 'n ins-t-' + tone(r.st_go_back)),
+        td(fmt(r.one_visit_pct, 'pct'), 'n ins-t-' + tone(r.st_one_visit)), td(r.arrive, 'n ins-t-' + tone(r.st_arrival)),
+        td(fmt(r.process_pct, 'pct'), 'n ins-t-' + tone(r.st_process)), td(fmt(r.qc_avg), 'n ins-t-' + tone(r.st_qc)),
+        td(fmt(r.happy_avg, 'one'), 'n ins-t-' + tone(r.st_happy)), td(fmt(r.disputes), 'n ins-t-' + tone(r.st_disputes)));
+      body.append(tr);
+    }
+  });
+  dash.draw('jobrows', (body) => {
+    const j = dash.data('jobs'), dd = dash.data('days');
+    body.replaceChildren();
+    if (j.status !== 'ok' || dd.status !== 'ok') return;
+    const r = range(dd.data, '30');
+    if (!r) return;
+    const rows = j.data.filter((x) => x.date >= r.from && x.date <= r.to)
+      .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : Number(b.job_id) - Number(a.job_id)));
+    const mark = (v) => (N(v) == null ? td('n/a', 'c ins-na') : N(v) === 1 ? td('✓', 'c ins-yes') : td('✗', 'c ins-no'));
+    for (const x of rows) {
+      const tr = document.createElement('tr');
+      tr.dataset.key = x.job_id;
+      tr.append(td(day(x.date)), td(x.installer), td(String(x.job_id), 'n'), td(x.job_type));
+      for (const [k] of JOB_ITEMS) tr.append(mark(x[k]));
+      tr.append(td(N(x.qc_score) == null ? '—' : String(x.qc_score), 'n' + (N(x.qc_score) != null && N(x.qc_score) < TARGET.qc.watch ? ' ins-no' : '')));
+      tr.append(N(x.qc_mismatch) == null ? td('—', 'c ins-na') : N(x.qc_mismatch) === 1 ? td('Differs', 'c ins-no') : td('Agrees', 'c ins-yes'));
+      body.append(tr);
+    }
+  });
+
+  dash.draw('matrixrows', (body) => {
+    const d = dash.data('team30');
+    body.replaceChildren();
+    if (d.status !== 'ok') return;
+    for (const r of d.data) {
+      const tr = document.createElement('tr');
+      tr.dataset.key = r.installer;
+      const th = document.createElement('th'); th.scope = 'row'; th.textContent = r.installer;
+      tr.append(th);
+      for (const [k] of DAY_ITEMS.concat(JOB_ITEMS)) {
+        const g = grade('process', r[k + '_pct']);
+        tr.append(td(fmt(r[k + '_pct'], 'pct'), 'n' + (g === 'warn' ? ' ins-t-warn' : g === 'bad' ? ' ins-t-bad' : '')));
+      }
+      body.append(tr);
+    }
+  });
+
+  /* Form previews: nothing is saved, the counters only add up what is ticked. */
+  dash.draw('prog', (el) => {
+    const boxes = document.querySelectorAll('#' + el.dataset.form + ' input[type=checkbox][data-req]');
+    let done = 0;
+    boxes.forEach((b) => { if (b.checked) done++; });
+    el.textContent = done + ' of ' + boxes.length;
+  });
+  dash.draw('qcscore', (el) => {
+    let s = 0, n = 0;
+    document.querySelectorAll('#qcform select[data-rate]').forEach((q) => { if (q.value) { s += Number(q.value); n++; } });
+    el.textContent = n ? Math.round((20 * s) / n) + ' / 100' : '—';
+  });
+  document.querySelectorAll('.ins-form').forEach((f) => {
+    const refresh = () => {
+      const req = f.querySelectorAll('input[type=checkbox][data-req]');
+      let left = 0;
+      req.forEach((b) => { if (!b.checked) left++; });
+      f.querySelectorAll('button[type=submit][data-gate]').forEach((b) => { b.disabled = left > 0; });
+      f.querySelectorAll('[data-when]').forEach((box) => {
+        const pick = f.querySelector('input[name=' + box.dataset.when + ']:checked');
+        box.hidden = !(pick && pick.value === 'yes');
+      });
+      f.querySelectorAll('.ins-saved').forEach((p) => { p.hidden = true; });
+      dash.draw('prog'); dash.draw('qcscore');
+    };
+    f.addEventListener('change', refresh);
+    f.addEventListener('submit', (e) => { e.preventDefault(); f.querySelectorAll('.ins-saved').forEach((p) => { p.hidden = false; }); });
+    refresh();
+  });
+
+  /* Tabs. Month to Date and Last 30 Days are the same scorecard on two windows. */
+  const SEC = {mtd: 'scorecard', last30: 'scorecard', compliance: 'compliance', checklist: 'checklist', qc: 'qc', insights: 'insights'};
+  const show = (tab) => {
+    if (!SEC[tab]) return;
+    document.querySelectorAll('.ins-sec').forEach((s) => { s.hidden = s.id !== SEC[tab]; });
+    document.querySelectorAll('.ins-tab').forEach((b) => {
+      const on = b.dataset.tab === tab;
+      b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (tab === 'mtd') dash.setParams({window: 'mtd'});
+    if (tab === 'last30') dash.setParams({window: '30'});
+    dash.setLink(SEC[tab]);
+  };
+  document.querySelectorAll('.ins-tab').forEach((b) => b.addEventListener('click', () => show(b.dataset.tab)));
+  document.querySelectorAll('.ins-who').forEach((sel) => {
+    sel.value = who();
+    sel.addEventListener('change', () => dash.setParams({installer: sel.value}));
+  });
+  const open = (location.hash || '').slice(1);
+  if (open && open !== 'scorecard' && Object.values(SEC).includes(open)) show(open);
+
+  /* Printing: every tab on a page of its own. */
+  let was = null;
+  window.addEventListener('beforeprint', () => {
+    if (was) return;
+    was = [];
+    document.querySelectorAll('.ins-sec').forEach((s) => { was.push([s, s.hidden]); s.hidden = false; });
+  });
+  window.addEventListener('afterprint', () => { if (was) was.forEach(([s, h]) => { s.hidden = h; }); was = null; });
+}
+
+</script>
+<script>window.__dashStart();</script>
+</body>
+</html>
