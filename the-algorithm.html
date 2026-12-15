@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>The Algorithm</title><style>
+:root{--bg:#f3f4f6;--panel:#ffffff;--fg:#0f172a;--muted:#64748b;--line:#e5e7eb;--accent:#1d4ed8;--soft:#eef2ff;--red:#c62828}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0f17;--panel:#131a26;--fg:#f1f5f9;--muted:#94a3b8;--line:#1f2937;--accent:#60a5fa;--soft:#172033;--red:#ef5350}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:18px 16px 48px}
+.back{font:inherit;font-size:.85rem;font-weight:600;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
+header{margin:18px 0 14px}.brand{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-size:2rem;line-height:1.1;margin:4px 0 6px}.lede{margin:0;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;margin-top:14px}
+h2{font-size:1.05rem;margin:0 0 8px}p{margin:8px 0}ul{margin:8px 0;padding-left:20px}li{margin:5px 0}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.key{background:var(--soft);border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
+.tot td{font-weight:700;border-bottom:0}.muted{color:var(--muted);font-size:.88rem}.foot{text-align:center;color:var(--muted);font-size:.76rem;margin-top:20px}
+</style></head><body><div class="wrap">
+<button class="back" type="button" onclick="history.back()">&larr; Back</button>
+<header><div class="brand">Same Day Garage Door Services</div><h1>The Algorithm</h1><p class="lede">How the Monthly Leaderboard picks number one.</p></header>
+
+<section class="card"><h2>The short version</h2>
+<p>Five categories count. In each one, your place among the 13 techs earns points. Those points are multiplied by the category's weight. Add the five together and that is your score. The highest score is number one.</p>
+<p>The board starts over on the 1st of every month.</p></section>
+
+<section class="card"><h2>The five categories</h2>
+<div class="tw"><table><thead><tr><th>Category</th><th>What it measures</th><th class="n">Weight</th></tr></thead><tbody>
+<tr><td>Close rate</td><td>Opportunities you converted, divided by your opportunities</td><td class="n">× 2.2</td></tr>
+<tr><td>Reviews</td><td>Reviews with your name on them, divided by your opportunities</td><td class="n">× 2.0</td></tr>
+<tr><td>Opportunity average</td><td>Your revenue divided by your opportunities</td><td class="n">× 2.0</td></tr>
+<tr><td>First-call arrival</td><td>Your typical arrival at the first job of the day, against your scheduled start</td><td class="n">× 1.5</td></tr>
+<tr><td>Revenue</td><td>Your completed revenue for the month</td><td class="n">× 1.0</td></tr>
+</tbody></table></div>
+<p class="muted">Only revenue depends on how many calls you run. The other four do not.</p></section>
+
+<section class="card"><h2>How a place turns into points</h2>
+<p>With 13 techs on the board, 1st place in a category earns 13 points, 2nd earns 12, and so on down to 1 point for last. Then the points are multiplied by the weight.</p>
+<div class="tw"><table><thead><tr><th>Close rate (× 2.2)</th><th class="n">Place points</th><th class="n">Score</th></tr></thead><tbody>
+<tr><td>1st</td><td class="n">13</td><td class="n">28.6</td></tr>
+<tr><td>2nd</td><td class="n">12</td><td class="n">26.4</td></tr>
+<tr><td>5th</td><td class="n">9</td><td class="n">19.8</td></tr>
+<tr><td>Last</td><td class="n">1</td><td class="n">2.2</td></tr>
+</tbody></table></div>
+<p><b>Ties.</b> Techs with the same number share the place and both get that place's points. The next tech takes the place after them: if two techs tie for 5th, the next one is 7th.</p>
+<p>The most anyone can score before the early bonus is 113.1.</p></section>
+
+<section class="card"><h2>First-call arrival</h2>
+<p>This category works differently from the other four.</p>
+<ul>
+<li><b>Your start time</b> is shown on the First call arrival card on your scorecard.</li>
+<li><b>Typical arrival</b> is the middle one of your first arrivals for the month. One bad morning does not move it much.</li>
+<li><b>A late start</b> is a day when your first arrival is more than 60 minutes after your start, usually a restock or something outside your control. Those days are left out of your typical arrival.</li>
+</ul>
+<div class="key">Within 10 minutes of your start time is on time. Everyone who is on time ties for 1st and gets the full 19.5 points.</div>
+<p>If your typical arrival is more than 10 minutes after your start, you are late. Late techs rank below everyone who is on time, in order of minutes late.</p>
+<p><b>Example:</b> if 11 of the 13 techs are on time, all 11 get 19.5 points. The first late tech is in place 12 and gets 3.0. The next gets 1.5. A few minutes is the difference.</p>
+<p><b>Early bonus.</b> If your typical arrival is at or before your start time, 2% is added to your total score.</p></section>
+
+<section class="card"><h2>A worked example</h2>
+<p>A made-up tech on a board of 13:</p>
+<div class="tw"><table><thead><tr><th>Category</th><th class="n">Place</th><th class="n">Points × weight</th></tr></thead><tbody>
+<tr><td>Close rate</td><td class="n">#3</td><td class="n">11 × 2.2 = <b>24.2</b></td></tr><tr><td>Reviews</td><td class="n">#6</td><td class="n">8 × 2.0 = <b>16.0</b></td></tr><tr><td>Opportunity average</td><td class="n">#4</td><td class="n">10 × 2.0 = <b>20.0</b></td></tr><tr><td>First-call arrival (on time)</td><td class="n">#1</td><td class="n">13 × 1.5 = <b>19.5</b></td></tr><tr><td>Revenue</td><td class="n">#5</td><td class="n">9 × 1.0 = <b>9.0</b></td></tr>
+<tr class="tot"><td>Total</td><td></td><td class="n">88.7</td></tr>
+</tbody></table></div>
+<p>If his typical arrival is at or before his start, the 2% bonus makes it 90.5.</p></section>
+
+<section class="card"><h2>On the board, but not counted yet</h2>
+<ul>
+<li><b>Callback rate*</b> is return visits divided by completed jobs. A callback is charged to the tech who did the original job at that address. Lowest wins. Its weight is set at × 2.0.</li>
+<li><b>Rilla usage*</b> is jobs recorded in Rilla divided by opportunities. The goal is 75%. Its weight is set at × 1.5, and everyone at or above the goal will tie for 1st.</li>
+</ul>
+<p class="muted">*Neither one counts in the algorithm currently. They are shown so you can see where you stand.</p></section>
+
+<section class="card"><h2>What wins the month</h2>
+<p>You do not have to win a category to win the month. You have to be near the top in all five.</p>
+<p>First place in close rate is worth 28.6 points and last place is worth 2.2. Finishing near the bottom in one category is hard to make up in the others.</p></section>
+
+<section class="card"><h2>Your scorecard and the leaderboard</h2>
+<ul>
+<li>The leaderboard uses <b>month to date</b> only. The Month to Date tab on your scorecard shows the same numbers.</li>
+<li>The 7 Days, 30 Days and Year to Date tabs are there so you can see your trend. They do not feed the leaderboard.</li>
+<li>The place shown on each scorecard card is your place among the techs for that tab's dates.</li>
+<li>Numbers run through yesterday. Revenue from the last day or two may not be invoiced yet.</li>
+<li>Scorecards refresh Monday through Saturday mornings. The leaderboard refreshes Monday, Wednesday and Friday mornings.</li>
+</ul></section>
+
+<section class="card"><h2>If a number looks wrong</h2>
+<p>Use the red buttons on your scorecard: <b>Dispute a callback</b>, <b>Dispute a late arrival</b>, or <b>Dispute Resolution</b> at the bottom.</p></section>
+
+<div class="foot">Rules as of Dec 15, 2026 · 13 techs on the board</div>
+</div></body></html>
